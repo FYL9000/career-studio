@@ -840,7 +840,40 @@
       margin-top: 4px;
     }
 
-    /* Pipeline Priority Controls */
+    /* Pipeline Drag-and-Drop Priority Controls */
+    .drag-handle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: var(--muted-foreground);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .drag-handle:hover { background: var(--secondary); color: var(--foreground); }
+    .drag-handle:active { cursor: grabbing; }
+
+    .pipe-draggable {
+      transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+    .pipe-draggable.is-dragging {
+      opacity: 0.45;
+      transform: scale(0.99);
+    }
+    .pipe-draggable.drag-over {
+      box-shadow: inset 0 3px 0 0 var(--accent-save);
+      background: color-mix(in srgb, var(--accent-save) 7%, var(--card));
+    }
+    .pipe-card.drag-over {
+      box-shadow: 0 0 0 2px var(--accent-save), var(--shadow-lg);
+    }
     .rank-badge {
       display: inline-flex;
       align-items: center;
@@ -856,29 +889,6 @@
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
-    .prio-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .prio-btn {
-      appearance: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
-      background: var(--background);
-      color: var(--foreground);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease;
-    }
-    .prio-btn:hover:not(:disabled) { background: var(--secondary); }
-    .prio-btn:disabled { opacity: 0.3; cursor: default; }
   </style>
 </head>
 <body>
@@ -1051,10 +1061,10 @@
       <div id="discover-cards-view" class="masonry hidden"></div>
     </section>
 
-    <!-- VIEW 2: PIPELINE (LIST OR CARDS + PRIORITY REORDERING!) -->
+    <!-- VIEW 2: PIPELINE (LIST OR CARDS + DRAG-AND-DROP PRIORITY!) -->
     <section id="view-pipeline" class="hidden">
       <div class="calm-banner">
-        <span><strong>Safe &amp; Prioritized:</strong> Saved jobs never get erased by the 8:00 AM crawl. Use <strong>↑ / ↓</strong> to rank your apply order!</span>
+        <span><strong>Safe &amp; Prioritized:</strong> Saved jobs never get erased by the 8:00 AM crawl. <strong>Drag any row or card</strong> by the grip handle to rank your apply order!</span>
         <div class="view-toggle" role="group" aria-label="Switch pipeline view">
           <button class="view-btn" id="pipe-btn-list" onclick="setPipelineView('list')">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -1628,6 +1638,99 @@
       }
     }
 
+    const GRIP_SVG = `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="3.5" r="1.25"/><circle cx="10.5" cy="3.5" r="1.25"/><circle cx="5.5" cy="8" r="1.25"/><circle cx="10.5" cy="8" r="1.25"/><circle cx="5.5" cy="12.5" r="1.25"/><circle cx="10.5" cy="12.5" r="1.25"/></svg>`;
+
+    let draggedPipeId = null;
+
+    function reorderPipelineIds(fromId, toId) {
+      if (!fromId || !toId || fromId === toId) return;
+      const fromIdx = userState.pipeline.findIndex(p => p.id === fromId);
+      const toIdx = userState.pipeline.findIndex(p => p.id === toId);
+      if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return;
+      const [moved] = userState.pipeline.splice(fromIdx, 1);
+      userState.pipeline.splice(toIdx, 0, moved);
+      saveUserState();
+      toast(`Moved ${moved.company} to #${toIdx + 1}`);
+    }
+
+    function bindPipelineDrag(container) {
+      const draggables = container.querySelectorAll('.pipe-draggable');
+      draggables.forEach(el => {
+        const id = el.dataset.pipeId;
+
+        // Prevent text selection inside textarea/select from triggering drag
+        el.querySelectorAll('textarea, select, input, a, button').forEach(ctrl => {
+          ctrl.addEventListener('mousedown', () => el.setAttribute('draggable', 'false'));
+          ctrl.addEventListener('mouseup', () => el.setAttribute('draggable', 'true'));
+          ctrl.addEventListener('blur', () => el.setAttribute('draggable', 'true'));
+        });
+
+        el.addEventListener('dragstart', e => {
+          draggedPipeId = id;
+          el.classList.add('is-dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', id);
+        });
+
+        el.addEventListener('dragend', () => {
+          draggedPipeId = null;
+          el.classList.remove('is-dragging');
+          container.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over'));
+        });
+
+        el.addEventListener('dragover', e => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          if (draggedPipeId && draggedPipeId !== id) {
+            container.querySelectorAll('.drag-over').forEach(x => { if (x !== el) x.classList.remove('drag-over'); });
+            el.classList.add('drag-over');
+          }
+        });
+
+        el.addEventListener('dragleave', () => el.classList.remove('drag-over'));
+
+        el.addEventListener('drop', e => {
+          e.preventDefault();
+          el.classList.remove('drag-over');
+          const fromId = draggedPipeId || e.dataTransfer.getData('text/plain');
+          reorderPipelineIds(fromId, id);
+        });
+
+        // Mobile / iPad touch drag via grip handle
+        const handle = el.querySelector('.drag-handle');
+        if (handle) {
+          let touchTargetId = null;
+          handle.addEventListener('touchstart', e => {
+            draggedPipeId = id;
+            touchTargetId = id;
+            el.classList.add('is-dragging');
+          }, { passive: true });
+
+          handle.addEventListener('touchmove', e => {
+            if (!draggedPipeId) return;
+            e.preventDefault();
+            const touch = e.touches[0];
+            const overEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest('.pipe-draggable');
+            container.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over'));
+            if (overEl && overEl.dataset.pipeId && overEl.dataset.pipeId !== draggedPipeId) {
+              overEl.classList.add('drag-over');
+              touchTargetId = overEl.dataset.pipeId;
+            }
+          }, { passive: false });
+
+          handle.addEventListener('touchend', () => {
+            el.classList.remove('is-dragging');
+            container.querySelectorAll('.drag-over').forEach(x => x.classList.remove('drag-over'));
+            if (draggedPipeId && touchTargetId && draggedPipeId !== touchTargetId) {
+              reorderPipelineIds(draggedPipeId, touchTargetId);
+            }
+            draggedPipeId = null;
+            touchTargetId = null;
+          });
+        }
+      });
+    }
+
     function renderPipeline() {
       document.getElementById('pipe-btn-list').classList.toggle('active', pipelineView === 'list');
       document.getElementById('pipe-btn-cards').classList.toggle('active', pipelineView === 'cards');
@@ -1653,18 +1756,14 @@
       }
 
       const stages = ['Saved', 'Applied', 'Interviewing', 'Offer', 'Passed'];
-      const total = userState.pipeline.length;
 
       if (pipelineView === 'list') {
         listEl.innerHTML = items.map(({ job, fullIdx }) => `
-          <div class="job-list-row" style="align-items:flex-start;">
-            <div style="display:flex; align-items:flex-start; gap:12px; flex:1; min-width:0;">
-              <div style="display:flex; flex-direction:column; align-items:center; gap:5px; padding-top:2px;">
+          <div class="job-list-row pipe-draggable" draggable="true" data-pipe-id="${esc(job.id)}" style="align-items:flex-start;">
+            <div style="display:flex; align-items:flex-start; gap:10px; flex:1; min-width:0;">
+              <div style="display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:2px;">
+                <span class="drag-handle" title="Drag to reorder">${GRIP_SVG}</span>
                 <span class="rank-badge">#${fullIdx + 1}</span>
-                <div class="prio-controls">
-                  <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', -1)" ${fullIdx === 0 ? 'disabled' : ''} title="Move up priority">↑</button>
-                  <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', 1)" ${fullIdx === total - 1 ? 'disabled' : ''} title="Move down priority">↓</button>
-                </div>
               </div>
               <div style="flex:1; min-width:0;">
                 <div class="job-list-top">
@@ -1686,22 +1785,20 @@
             </div>
           </div>
         `).join('');
+        bindPipelineDrag(listEl);
       } else {
         gridEl.innerHTML = items.map(({ job, fullIdx }) => `
-          <article class="pipe-card">
+          <article class="pipe-card pipe-draggable" draggable="true" data-pipe-id="${esc(job.id)}">
             <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
-              <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="display:flex; align-items:flex-start; gap:8px;">
+                <span class="drag-handle" title="Drag to reorder">${GRIP_SVG}</span>
                 <span class="rank-badge">#${fullIdx + 1}</span>
                 <div>
                   <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-foreground);">${esc(job.company)}</div>
                   <h3 style="margin:3px 0 0; font-size:16.5px; font-weight:600; color:var(--foreground);">${esc(job.role)}</h3>
                 </div>
               </div>
-              <div class="prio-controls">
-                <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', -1)" ${fullIdx === 0 ? 'disabled' : ''} title="Move up priority">↑</button>
-                <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', 1)" ${fullIdx === total - 1 ? 'disabled' : ''} title="Move down priority">↓</button>
-                <button class="pin-action-link" onclick="removePipeline('${esc(job.id)}')" title="Remove">✕</button>
-              </div>
+              <button class="pin-action-link" onclick="removePipeline('${esc(job.id)}')" title="Remove">✕</button>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted-foreground);">
               <span class="track-tag">${job.track === 'A' ? 'CV A · CoS/Ops' : 'CV B · Brand'}</span>
@@ -1720,6 +1817,7 @@
             </div>
           </article>
         `).join('');
+        bindPipelineDrag(gridEl);
       }
     }
 
