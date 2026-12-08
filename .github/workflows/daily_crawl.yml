@@ -1,0 +1,37 @@
+name: Daily Asia-First Job Crawl
+
+on:
+  schedule:
+    # Runs every day at 00:00 UTC (08:00 AM Taipei time)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Crawl public startup job boards
+        run: python3 scripts/crawl_jobs.py
+
+      - name: Commit fresh daily jobs if changed
+        run: |
+          git config user.name "Career Studio Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/daily_jobs.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: daily Asia-first job crawl ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
