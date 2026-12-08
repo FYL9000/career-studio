@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Career Studio — Asia-first curated job discovery board, pipeline tracker, and follow-up action list." />
+  <meta name="description" content="Felicia's Career Studio — Asia-first job dashboard, priority pipeline tracker, and editable follow-up list." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Career Studio" />
+  <meta name="apple-mobile-web-app-title" content="Felicia's Studio" />
   <meta name="theme-color" content="#FBF9F6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1B19'/%3E%3Ccircle cx='44' cy='20' r='10' fill='%23D5B29A'/%3E%3Ctext x='14' y='46' font-family='Georgia,serif' font-size='30' fill='%23FBF9F6'%3EC%3C/text%3E%3C/svg%3E" />
-  <title>Career Studio — Asia-First Job Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C1B19'/%3E%3Ccircle cx='44' cy='20' r='10' fill='%23D5B29A'/%3E%3Ctext x='18' y='45' font-family='Georgia,serif' font-size='30' fill='%23FBF9F6'%3EF%3C/text%3E%3C/svg%3E" />
+  <title>Felicia's Career Studio</title>
   <style>
     :root {
       --background: #FBF9F6;
       --card: #FFFFFF;
       --foreground: #1C1B19;
-      --muted-foreground: #6E6A63;
-      --border: #E8E3DC;
+      --muted-foreground: #66625B;
+      --border: #E7E2DA;
       --secondary: #F2EEE8;
       --primary: #1C1B19;
+      --accent-save: #B85C38;
+      --accent-save-hover: #9E4B2B;
       --link: #0066CC;
-      --success: #2F7D4A;
+      --success: #2A7A4B;
+      --success-bg: #EAF5EE;
       --shadow-sm: 0 2px 12px rgba(28, 27, 25, 0.045);
-      --shadow-lg: 0 18px 38px rgba(28, 27, 25, 0.10);
+      --shadow-lg: 0 18px 36px rgba(28, 27, 25, 0.095);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -31,14 +34,17 @@
         --background: #141413;
         --card: #1E1D1B;
         --foreground: #F5F3EF;
-        --muted-foreground: #A09C94;
-        --border: #2E2C29;
+        --muted-foreground: #A39F97;
+        --border: #2F2D29;
         --secondary: #262421;
         --primary: #F5F3EF;
+        --accent-save: #D97A54;
+        --accent-save-hover: #E58C68;
         --link: #5AC8FA;
-        --success: #52C478;
+        --success: #58C980;
+        --success-bg: rgba(88, 201, 128, 0.14);
         --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
-        --shadow-lg: 0 18px 38px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 18px 36px rgba(0, 0, 0, 0.45);
       }
     }
 
@@ -46,14 +52,17 @@
       --background: #141413;
       --card: #1E1D1B;
       --foreground: #F5F3EF;
-      --muted-foreground: #A09C94;
-      --border: #2E2C29;
+      --muted-foreground: #A39F97;
+      --border: #2F2D29;
       --secondary: #262421;
       --primary: #F5F3EF;
+      --accent-save: #D97A54;
+      --accent-save-hover: #E58C68;
       --link: #5AC8FA;
-      --success: #52C478;
+      --success: #58C980;
+      --success-bg: rgba(88, 201, 128, 0.14);
       --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
-      --shadow-lg: 0 18px 38px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -74,52 +83,31 @@
       letter-spacing: -0.02em;
     }
 
-    /* Sticky Frosted Header */
+    /* Sticky Glass Bar */
     .glass-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: color-mix(in srgb, var(--background) 84%, transparent);
+      background: color-mix(in srgb, var(--background) 86%, transparent);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
       padding-top: env(safe-area-inset-top, 0px);
     }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 22px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 13px 0;
+      gap: 12px;
+      padding: 12px 0;
     }
 
-    .brand-lockup {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-title {
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      margin: 0;
-      color: var(--foreground);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--muted-foreground);
-      white-space: nowrap;
-    }
+    .brand-lockup { display: flex; align-items: baseline; gap: 10px; min-width: 0; cursor: pointer; }
+    .brand-title { font-size: 21px; font-weight: 600; letter-spacing: -0.03em; margin: 0; color: var(--foreground); }
+    .brand-sub { font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
 
     /* Apple Segmented Control */
     .segmented {
@@ -128,7 +116,7 @@
       padding: 3px;
       border-radius: 999px;
       background: var(--secondary);
-      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
       gap: 2px;
     }
 
@@ -139,18 +127,16 @@
       color: var(--muted-foreground);
       font-size: 13px;
       font-weight: 500;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .seg-btn:hover { color: var(--foreground); }
-
     .seg-btn.active {
       background: var(--card);
       color: var(--foreground);
@@ -166,17 +152,9 @@
       color: var(--muted-foreground);
       font-variant-numeric: tabular-nums;
     }
+    .seg-btn.active .seg-count { background: color-mix(in srgb, var(--foreground) 12%, transparent); color: var(--foreground); }
 
-    .seg-btn.active .seg-count {
-      background: color-mix(in srgb, var(--foreground) 12%, transparent);
-      color: var(--foreground);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
 
     .icon-btn {
       appearance: none;
@@ -190,10 +168,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.18s ease, transform 0.18s ease;
+      transition: background 0.18s ease;
     }
-
-    .icon-btn:hover { background: var(--secondary); transform: scale(1.03); }
+    .icon-btn:hover { background: var(--secondary); }
 
     .btn-primary {
       appearance: none;
@@ -209,11 +186,33 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
-
     .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-    .btn-primary:active { transform: scale(0.97); }
+
+    /* Prominent Save-to-Pipeline CTA */
+    .btn-save {
+      appearance: none;
+      border: 0;
+      background: var(--accent-save);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .btn-save:hover { background: var(--accent-save-hover); transform: translateY(-1px); }
+    .btn-save.saved {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    }
 
     .btn-ghost {
       appearance: none;
@@ -229,74 +228,116 @@
       align-items: center;
       gap: 5px;
       text-decoration: none;
-      transition: all 0.2s ease;
+      white-space: nowrap;
+      transition: background 0.18s ease;
     }
-
     .btn-ghost:hover { background: var(--secondary); }
 
     /* Hero Band */
     .hero-band {
-      padding: 28px 0 18px;
+      padding: 24px 0 18px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
+    .hero-kicker { font-size: 12px; font-weight: 500; color: var(--muted-foreground); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 5px; }
+    .hero-headline { font-size: clamp(24px, 3vw, 34px); font-weight: 500; line-height: 1.15; margin: 0; color: var(--foreground); }
 
-    .hero-kicker {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted-foreground);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .hero-headline {
-      font-size: clamp(24px, 3.2vw, 36px);
-      font-weight: 500;
-      line-height: 1.15;
-      margin: 0;
-      color: var(--foreground);
-    }
-
-    .hero-metrics {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .metric-pill { display: flex; flex-direction: column; gap: 2px; }
-    .metric-val {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      color: var(--foreground);
-    }
+    .hero-metrics { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .metric-pill { display: flex; flex-direction: column; gap: 1px; }
+    .metric-val { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--foreground); }
     .metric-lbl { font-size: 12px; color: var(--muted-foreground); }
 
-    /* Filter Bar */
+    /* HOME OVERVIEW LAYOUT */
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 860px) { .home-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; margin: 0; color: var(--foreground); }
+    .panel-link {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--link);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .panel-link:hover { text-decoration: underline; }
+
+    .home-pipe-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+    }
+    .home-pipe-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    /* Big Brand Radar Strip */
+    .radar-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .radar-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--foreground);
+      text-decoration: none;
+      border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .radar-chip:hover { background: color-mix(in srgb, var(--secondary) 75%, var(--foreground) 8%); transform: translateY(-1px); }
+
+    /* Toolbar & Filters */
     .filter-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 4px 0 22px;
+      padding: 2px 0 18px;
       flex-wrap: wrap;
     }
 
     .pill-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       max-width: 100%;
-      padding-bottom: 2px;
     }
     .pill-row::-webkit-scrollbar { display: none; }
 
@@ -307,26 +348,56 @@
       color: var(--muted-foreground);
       font-size: 13px;
       font-weight: 500;
-      padding: 7px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.18s ease;
     }
-
     .pill:hover { color: var(--foreground); background: var(--secondary); }
-    .pill.active {
-      background: var(--foreground);
-      color: var(--background);
-      border-color: var(--foreground);
+    .pill.active { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+
+    .discover-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .search-box { position: relative; min-width: 210px; flex: 0 1 260px; }
+    /* Card vs List View Switcher */
+    .view-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--secondary);
+      border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    }
+    .view-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+    .view-btn.active {
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+    }
 
+    .search-box { position: relative; min-width: 190px; flex: 0 1 230px; }
     .search-input {
       width: 100%;
-      font-size: 14px;
-      padding: 8px 14px 8px 34px;
+      font-size: 13.5px;
+      padding: 7px 14px 7px 32px;
       border-radius: 999px;
       border: 1px solid color-mix(in srgb, var(--border) 90%, transparent);
       background: var(--card);
@@ -334,25 +405,54 @@
       outline: none;
     }
     .search-input:focus { border-color: var(--foreground); }
+    .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--muted-foreground); pointer-events: none; }
 
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
-      color: var(--muted-foreground);
-      pointer-events: none;
+    /* LIST VIEW (Ultra-scannable Apple / Linear rows) */
+    .job-list-surface {
+      background: var(--card);
+      border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
     }
 
-    /* Pinterest Masonry Grid */
+    .job-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+      transition: background 0.15s ease;
+    }
+    .job-list-row:last-child { border-bottom: 0; }
+    .job-list-row:hover { background: color-mix(in srgb, var(--secondary) 45%, transparent); }
+
+    .job-list-main { flex: 1; min-width: 0; cursor: pointer; }
+    .job-list-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
+    .job-list-company { font-size: 12.5px; font-weight: 700; color: var(--foreground); letter-spacing: 0.01em; }
+    .job-list-role { font-size: 15.5px; font-weight: 600; color: var(--foreground); margin: 0 0 4px; letter-spacing: -0.01em; }
+    .job-list-why { font-size: 13px; color: var(--muted-foreground); margin: 0; line-height: 1.48; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    .job-list-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 700px) {
+      .job-list-row { flex-direction: column; align-items: flex-start; gap: 12px; padding: 15px 16px; }
+      .job-list-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+    }
+
+    /* PINTEREST MASONRY CARD VIEW */
     .masonry {
       column-count: 3;
       column-gap: 20px;
-      padding-bottom: 56px;
+      padding-bottom: 32px;
     }
-
     @media (max-width: 960px) { .masonry { column-count: 2; column-gap: 16px; } }
     @media (max-width: 640px) { .masonry { column-count: 1; } }
 
@@ -363,91 +463,62 @@
       background: var(--card);
       border-radius: 22px;
       overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+      border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
       box-shadow: var(--shadow-sm);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
-
-    .pin-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
+    .pin-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
     .pin-cover {
       position: relative;
-      padding: 18px 20px 18px;
+      padding: 16px 18px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       cursor: pointer;
     }
-    .pin-cover.tall { min-height: 190px; }
-    .pin-cover.medium { min-height: 154px; }
-    .pin-cover.compact { min-height: 134px; }
+    .pin-cover.tall { min-height: 168px; }
+    .pin-cover.medium { min-height: 146px; }
+    .pin-cover.compact { min-height: 132px; }
 
-    .pin-cover-art {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .pin-cover-top {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .pin-cover-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .pin-cover-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .chip-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
     .region-chip {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.80);
+      background: rgba(255, 255, 255, 0.85);
       color: #1c1917;
-      backdrop-filter: blur(10px);
     }
-
     .top5-chip {
       font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      background: rgba(28, 25, 23, 0.84);
-      color: #fafaf9;
-    }
-
-    .pin-save-btn {
-      appearance: none;
-      border: 0;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 999px;
-      cursor: pointer;
       background: #1c1917;
       color: #fafaf9;
-      transition: transform 0.18s ease, background 0.18s ease;
     }
-    .pin-save-btn:hover { transform: scale(1.04); }
-    .pin-save-btn.saved { background: rgba(255, 255, 255, 0.92); color: #1c1917; }
+    .new-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-save);
+      color: #ffffff;
+    }
 
-    .pin-cover-bottom { position: relative; z-index: 2; margin-top: 24px; }
-    .pin-company-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.78; }
-    .pin-cover-title { font-size: 19px; font-weight: 600; line-height: 1.22; letter-spacing: -0.02em; margin: 4px 0 0; }
+    .pin-cover-bottom { position: relative; z-index: 2; margin-top: 20px; }
+    .pin-company-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.82; }
+    .pin-cover-title { font-size: 18px; font-weight: 600; line-height: 1.24; letter-spacing: -0.02em; margin: 4px 0 0; }
 
-    .pin-body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 11px; }
-    .pin-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted-foreground); }
+    .pin-body { padding: 15px 18px 16px; display: flex; flex-direction: column; gap: 11px; }
+    .pin-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
     .pin-comp { font-weight: 600; color: var(--foreground); }
 
     .track-tag {
@@ -458,6 +529,16 @@
       background: var(--secondary);
       color: var(--foreground);
       border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      white-space: nowrap;
+    }
+    .region-tag-inline {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent-save) 12%, transparent);
+      color: var(--accent-save);
+      white-space: nowrap;
     }
 
     .pin-why { font-size: 13.5px; line-height: 1.55; color: var(--muted-foreground); margin: 0; }
@@ -467,8 +548,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 10px;
+      padding-top: 11px;
       border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      flex-wrap: wrap;
     }
 
     .pin-link {
@@ -492,18 +574,32 @@
       cursor: pointer;
       padding: 5px 8px;
       border-radius: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
     }
     .pin-action-link:hover { background: var(--secondary); color: var(--foreground); }
+
+    /* Info Notice */
+    .calm-banner {
+      font-size: 12.5px;
+      color: var(--muted-foreground);
+      background: var(--secondary);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     /* Pipeline Grid */
     .pipeline-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 18px;
-      padding-bottom: 56px;
+      padding-bottom: 48px;
     }
-
     .pipe-card {
       background: var(--card);
       border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
@@ -513,14 +609,12 @@
       flex-direction: column;
       gap: 12px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
     }
-    .pipe-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 
     .stage-select {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
       background: var(--background);
@@ -544,16 +638,8 @@
     }
     .notes-area:focus { border-color: var(--foreground); }
 
-    /* Action List (Apple Reminders Style) */
-    .tasks-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding-bottom: 72px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
+    /* Tasks (Apple Reminders Style — Click to Edit!) */
+    .tasks-wrap { max-width: 780px; margin: 0 auto; padding-bottom: 64px; display: flex; flex-direction: column; gap: 16px; }
     .task-composer {
       background: var(--card);
       border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
@@ -564,7 +650,6 @@
       gap: 10px;
       box-shadow: var(--shadow-sm);
     }
-
     .task-composer-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .field {
@@ -579,14 +664,7 @@
     }
     .field:focus { border-color: var(--foreground); }
 
-    .task-group-title {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted-foreground);
-      margin: 6px 4px 8px;
-    }
+    .task-group-title { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground); margin: 4px 4px 8px; }
 
     .task-surface {
       background: var(--card);
@@ -599,8 +677,8 @@
     .task-row {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
-      padding: 14px 18px;
+      gap: 13px;
+      padding: 13px 16px;
       border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
       transition: background 0.15s ease;
     }
@@ -620,18 +698,17 @@
       justify-content: center;
       margin-top: 2px;
       padding: 0;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s ease;
     }
     .check-circle:hover { border-color: var(--foreground); }
     .check-circle.done { background: var(--foreground); border-color: var(--foreground); color: var(--background); }
 
-    .task-content { flex: 1; min-width: 0; }
+    .task-content { flex: 1; min-width: 0; cursor: pointer; }
     .task-text { font-size: 14.5px; color: var(--foreground); line-height: 1.45; }
     .task-row.done .task-text { text-decoration: line-through; color: var(--muted-foreground); }
+    .task-meta { display: flex; align-items: center; gap: 8px; margin-top: 5px; flex-wrap: wrap; font-size: 12px; color: var(--muted-foreground); }
 
-    .task-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted-foreground); }
-
-    /* Modal Sheets */
+    /* Sheets & Modals */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -656,24 +733,21 @@
       border-radius: 26px;
       padding: 24px;
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
-      animation: sheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sheetIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes sheetIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Native iOS-style Mobile Bottom Tab Bar */
-    .mobile-dock {
-      display: none;
-    }
-
-    @media (max-width: 720px) {
-      .container { padding: 0 15px; }
+    /* Mobile Dock (4 Tabs) */
+    .mobile-dock { display: none; }
+    @media (max-width: 760px) {
+      .container { padding: 0 14px; }
       .segmented { display: none; }
       .brand-sub { display: none; }
       .nav-actions .btn-ghost { display: none; }
-      .hero-band { padding: 18px 0 14px; }
+      .hero-band { padding: 16px 0 12px; }
       .footer-bar { padding-bottom: 92px; }
       .mobile-dock {
         display: flex;
@@ -682,11 +756,11 @@
         left: 0;
         right: 0;
         z-index: 50;
-        background: color-mix(in srgb, var(--background) 88%, transparent);
+        background: color-mix(in srgb, var(--background) 90%, transparent);
         backdrop-filter: blur(22px) saturate(180%);
         -webkit-backdrop-filter: blur(22px) saturate(180%);
         border-top: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-        padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 0px));
         justify-content: space-around;
       }
       .dock-btn {
@@ -701,7 +775,7 @@
         font-size: 11px;
         font-weight: 500;
         cursor: pointer;
-        padding: 4px 12px;
+        padding: 4px 10px;
       }
       .dock-btn.active { color: var(--foreground); font-weight: 600; }
     }
@@ -738,26 +812,94 @@
       font-size: 12px;
       color: var(--muted-foreground);
     }
+
+    /* Editorial Daily Quote Card */
+    .quote-card {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--secondary) 92%, transparent), var(--card));
+      border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+      border-radius: 20px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .quote-text {
+      font-family: "New York", "Iowan Old Style", Georgia, serif;
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--foreground);
+      margin: 0;
+    }
+    .quote-author {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      margin-top: 4px;
+    }
+
+    /* Pipeline Priority Controls */
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--foreground);
+      color: var(--background);
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .prio-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .prio-btn {
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .prio-btn:hover:not(:disabled) { background: var(--secondary); }
+    .prio-btn:disabled { opacity: 0.3; cursor: default; }
   </style>
 </head>
 <body>
 
   <header class="glass-bar">
     <div class="container nav-inner">
-      <div class="brand-lockup">
-        <h1 class="brand-title font-editorial">Career Studio</h1>
-        <span class="brand-sub">Asia First · Dual Track</span>
+      <div class="brand-lockup" onclick="switchTab('home')">
+        <h1 class="brand-title font-editorial">Felicia's Career Studio</h1>
+        <span class="brand-sub">Taipei · Asia · Global</span>
       </div>
 
       <nav class="segmented" role="tablist" aria-label="Workspace views">
-        <button class="seg-btn active" data-tab="discover" role="tab">
-          Discover <span class="seg-count" id="count-discover">10</span>
+        <button class="seg-btn active" data-tab="home" role="tab">Home</button>
+        <button class="seg-btn" data-tab="discover" role="tab">
+          Discover <span class="seg-count" id="count-discover">15</span>
         </button>
         <button class="seg-btn" data-tab="pipeline" role="tab">
           Pipeline <span class="seg-count" id="count-pipeline">3</span>
         </button>
         <button class="seg-btn" data-tab="tasks" role="tab">
-          Action List <span class="seg-count" id="count-tasks">9</span>
+          Tasks <span class="seg-count" id="count-tasks">9</span>
         </button>
       </nav>
 
@@ -781,8 +923,8 @@
   <main class="container">
     <section class="hero-band">
       <div>
-        <div class="hero-kicker" id="crawl-meta">Daily Auto-Crawl · December 8, 2026</div>
-        <h2 class="hero-headline font-editorial" id="view-headline">Today's Top 5 &amp; Asia Priority</h2>
+        <div class="hero-kicker" id="crawl-meta">Asia-First Crawl · Updated Today</div>
+        <h2 class="hero-headline font-editorial" id="view-headline">Today at a Glance</h2>
       </div>
       <div class="hero-metrics">
         <div class="metric-pill">
@@ -790,8 +932,8 @@
           <span class="metric-lbl">Interviewing</span>
         </div>
         <div class="metric-pill">
-          <span class="metric-val" id="metric-asia">6</span>
-          <span class="metric-lbl">Asia Roles</span>
+          <span class="metric-val" id="metric-saved">3</span>
+          <span class="metric-lbl">Saved in Pipeline</span>
         </div>
         <div class="metric-pill">
           <span class="metric-val" id="metric-open-tasks">9</span>
@@ -800,27 +942,130 @@
       </div>
     </section>
 
-    <!-- VIEW 1: DISCOVER -->
-    <section id="view-discover">
-      <div class="filter-strip">
-        <div class="pill-row" id="discover-filters">
-          <button class="pill active" data-filter="all">All Curated</button>
-          <button class="pill" data-filter="top5">Today's Top 5</button>
-          <button class="pill" data-filter="asia">Asia First</button>
-          <button class="pill" data-filter="global">US &amp; Global</button>
-          <button class="pill" data-filter="A">CV A · CoS / Ops</button>
-          <button class="pill" data-filter="B">CV B · Brand</button>
+    <!-- VIEW 0: HOME OVERVIEW (FRONT PAGE SNIPPETS) -->
+    <section id="view-home">
+      <!-- Real Daily Quote -->
+      <div class="quote-card">
+        <div style="flex:1; min-width:220px;">
+          <p class="quote-text" id="daily-quote-text"></p>
+          <div class="quote-author" id="daily-quote-author"></div>
         </div>
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="search-discover" class="search-input" type="search" placeholder="Search company, city, role..." />
+        <button type="button" class="btn-ghost" onclick="nextQuote()" title="See another quote">Another quote ↻</button>
+      </div>
+
+      <div class="home-grid">
+        <!-- Left: Up Next Tasks Snippet -->
+        <div class="panel">
+          <div class="panel-head">
+            <h3 class="panel-title">Priority Tasks &amp; Follow-Ups</h3>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span style="font-size:11.5px; color:var(--muted-foreground);">Tap a task to edit</span>
+              <button class="panel-link" onclick="switchTab('tasks')">All Tasks →</button>
+            </div>
+          </div>
+          <div id="home-tasks-list"></div>
+          <form id="form-quick-task" style="display:flex; gap:8px; margin-top:14px;">
+            <input id="quick-task-input" class="field" style="flex:1;" placeholder="Add a quick task or follow-up..." required />
+            <button type="submit" class="btn-primary">Add</button>
+          </form>
+        </div>
+
+        <!-- Right: Active Pipeline + Big Brand Radar -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title">Active Pipeline (Priority Order)</h3>
+              <button class="panel-link" onclick="switchTab('pipeline')">Reorder &amp; Manage →</button>
+            </div>
+            <div id="home-pipeline-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:6px;">
+              <h3 class="panel-title">Big-Brand &amp; Pharma Radar</h3>
+              <span style="font-size:11.5px; color:var(--muted-foreground);">Direct 1-click boards</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:12.5px; color:var(--muted-foreground);">Enterprise career portals (Workday/custom) update outside startup APIs — jump straight in:</p>
+            <div class="radar-grid">
+              <a class="radar-chip" href="https://careers.lilly.com/us/en/taiwan" target="_blank" rel="noopener noreferrer">Eli Lilly · Taipei ↗</a>
+              <a class="radar-chip" href="https://www.google.com/about/careers/applications/jobs/results/?location=Taipei%2C%20Taiwan" target="_blank" rel="noopener noreferrer">Google · Taipei ↗</a>
+              <a class="radar-chip" href="https://www.lego.com/en-us/careers/search?location=Shanghai" target="_blank" rel="noopener noreferrer">LEGO · Shanghai ↗</a>
+              <a class="radar-chip" href="https://jobs.ikea.com/en/location/shanghai-jobs/22908/1814991-1796231-1796236/4" target="_blank" rel="noopener noreferrer">IKEA · Shanghai ↗</a>
+              <a class="radar-chip" href="https://careers.astrazeneca.com/location/taipei-jobs/7684/1668284-7280291-1668341/4" target="_blank" rel="noopener noreferrer">AstraZeneca · Taipei ↗</a>
+              <a class="radar-chip" href="https://www.novartis.com/careers/career-search/tag/LOC_TW" target="_blank" rel="noopener noreferrer">Novartis · Taiwan ↗</a>
+              <a class="radar-chip" href="https://www.garmin.com.tw/careers/jobs/" target="_blank" rel="noopener noreferrer">Garmin · Taiwan ↗</a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="masonry" id="masonry-grid"></div>
+
+      <!-- Home Bottom: Today's Top 5 Picks -->
+      <div style="margin-bottom:40px;">
+        <div class="panel-head" style="padding:0 2px;">
+          <div>
+            <h3 class="panel-title" style="font-size:18px;">Today's Top 5 Picks (Asia Priority)</h3>
+            <div style="font-size:12.5px; color:var(--muted-foreground); margin-top:2px;">Click <strong>Save to Pipeline</strong> on any role you like so it stays permanently in your Pipeline.</div>
+          </div>
+          <button class="btn-ghost" onclick="switchTab('discover')">Explore All Roles →</button>
+        </div>
+        <div class="job-list-surface" id="home-top5-list"></div>
+      </div>
     </section>
 
-    <!-- VIEW 2: PIPELINE -->
+    <!-- VIEW 1: DISCOVER (LIST OR CARD VIEW!) -->
+    <section id="view-discover" class="hidden">
+      <div class="calm-banner">
+        <span><strong>How the 8:00 AM crawl works:</strong> Crawled roles stay for 7 days and curated pharma/brand picks stay pinned. Tap <strong>Save to Pipeline</strong> on any role to keep it permanently!</span>
+        <div class="view-toggle" role="group" aria-label="Switch discover view">
+          <button class="view-btn" id="view-btn-list" onclick="setDiscoverView('list')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            List
+          </button>
+          <button class="view-btn" id="view-btn-cards" onclick="setDiscoverView('cards')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            Cards
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-strip">
+        <div class="pill-row" id="discover-filters">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="top5">Top 5</button>
+          <button class="pill" data-filter="taiwan">Taipei &amp; TW Remote</button>
+          <button class="pill" data-filter="asia_hub">Shanghai / HK / SG</button>
+          <button class="pill" data-filter="enterprise">Pharma &amp; Big Brands</button>
+          <button class="pill" data-filter="global">Global Remote</button>
+          <button class="pill" data-filter="A">CV A · CoS/Ops</button>
+          <button class="pill" data-filter="B">CV B · Brand</button>
+        </div>
+        <div class="discover-controls">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search-discover" class="search-input" type="search" placeholder="Search company, city..." />
+          </div>
+        </div>
+      </div>
+
+      <div id="discover-list-view" class="job-list-surface hidden"></div>
+      <div id="discover-cards-view" class="masonry hidden"></div>
+    </section>
+
+    <!-- VIEW 2: PIPELINE (LIST OR CARDS + PRIORITY REORDERING!) -->
     <section id="view-pipeline" class="hidden">
+      <div class="calm-banner">
+        <span><strong>Safe &amp; Prioritized:</strong> Saved jobs never get erased by the 8:00 AM crawl. Use <strong>↑ / ↓</strong> to rank your apply order!</span>
+        <div class="view-toggle" role="group" aria-label="Switch pipeline view">
+          <button class="view-btn" id="pipe-btn-list" onclick="setPipelineView('list')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            List
+          </button>
+          <button class="view-btn" id="pipe-btn-cards" onclick="setPipelineView('cards')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            Cards
+          </button>
+        </div>
+      </div>
       <div class="filter-strip">
         <div class="pill-row" id="pipeline-filters">
           <button class="pill active" data-stage="all">All Saved</button>
@@ -830,10 +1075,11 @@
           <button class="pill" data-stage="Offer">Offer</button>
         </div>
       </div>
-      <div class="pipeline-grid" id="pipeline-grid"></div>
+      <div id="pipeline-list-view" class="job-list-surface hidden"></div>
+      <div class="pipeline-grid hidden" id="pipeline-grid"></div>
     </section>
 
-    <!-- VIEW 3: ACTION LIST -->
+    <!-- VIEW 3: TASKS (CLICK ANY TASK TO EDIT!) -->
     <section id="view-tasks" class="hidden">
       <div class="tasks-wrap">
         <form id="form-task" class="task-composer">
@@ -846,7 +1092,7 @@
               <option value="Prep">Interview Prep</option>
             </select>
             <input id="task-due" type="date" class="field" style="flex:1; min-width:140px;" />
-            <button type="submit" class="btn-primary">Add to List</button>
+            <button type="submit" class="btn-primary">Add Task</button>
           </div>
         </form>
         <div id="tasks-container"></div>
@@ -854,7 +1100,7 @@
     </section>
 
     <footer class="footer-bar">
-      <span>Daily crawl runs at 8:00 AM TPE via GitHub Actions. Custom edits save privately in this browser — use Export/Import to move across devices.</span>
+      <span>Daily crawl runs at 8:00 AM TPE via GitHub Actions. Tap any task to edit its date or notes.</span>
       <div style="display:flex; gap:10px; align-items:center;">
         <button id="btn-export-m" class="pin-action-link">Export JSON</button>
         <button id="btn-reset" class="pin-action-link">Reset defaults</button>
@@ -862,10 +1108,14 @@
     </footer>
   </main>
 
-  <!-- Native Mobile Bottom Dock -->
+  <!-- Native Mobile Bottom Dock (4 Tabs) -->
   <nav class="mobile-dock" aria-label="Mobile navigation">
-    <button class="dock-btn active" data-tab="discover">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+    <button class="dock-btn active" data-tab="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      Home
+    </button>
+    <button class="dock-btn" data-tab="discover">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       Discover
     </button>
     <button class="dock-btn" data-tab="pipeline">
@@ -874,7 +1124,7 @@
     </button>
     <button class="dock-btn" data-tab="tasks">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="9 12 11 14 15 10"/></svg>
-      Action List
+      Tasks
     </button>
   </nav>
 
@@ -886,11 +1136,11 @@
         <button type="button" id="btn-close-add" class="pin-action-link" style="font-size:16px;">✕</button>
       </div>
       <form id="form-add-role" style="display:flex; flex-direction:column; gap:12px;">
-        <input id="in-company" class="field" required placeholder="Company (e.g., Pahoia, Berry AI, Stellar Works)" />
-        <input id="in-role" class="field" required placeholder="Role title (e.g., Chief of Staff, Brand Director)" />
+        <input id="in-company" class="field" required placeholder="Company (e.g., Eli Lilly, LEGO, Berry AI)" />
+        <input id="in-role" class="field" required placeholder="Role title (e.g., Senior Brand Manager, Chief of Staff)" />
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <input id="in-location" class="field" placeholder="City / Region" />
-          <input id="in-comp" class="field" placeholder="Comp (optional)" />
+          <input id="in-comp" class="field" placeholder="Comp / Package (optional)" />
         </div>
         <input id="in-url" class="field" type="url" placeholder="Direct job posting URL (https://...)" />
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -914,7 +1164,50 @@
     </div>
   </div>
 
-  <!-- Pin Inspector Modal -->
+  <!-- Edit Task Modal (Click ANY task to edit text, due date, category, URL!) -->
+  <div class="sheet-backdrop" id="modal-edit-task">
+    <div class="sheet-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+        <h3 class="font-editorial" style="margin:0; font-size:22px; font-weight:500;">Edit Task</h3>
+        <button type="button" onclick="closeEditTask()" class="pin-action-link" style="font-size:16px;">✕</button>
+      </div>
+      <form id="form-edit-task" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="hidden" id="edit-task-id" />
+        <label style="font-size:12px; color:var(--muted-foreground); display:flex; flex-direction:column; gap:5px;">
+          Task description
+          <textarea id="edit-task-text" class="notes-area" rows="3" required></textarea>
+        </label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <label style="font-size:12px; color:var(--muted-foreground); display:flex; flex-direction:column; gap:5px;">
+            Category
+            <select id="edit-task-tag" class="field">
+              <option value="Follow-Up">Follow-Up</option>
+              <option value="Outreach">Outreach</option>
+              <option value="Apply">Apply</option>
+              <option value="Prep">Interview Prep</option>
+            </select>
+          </label>
+          <label style="font-size:12px; color:var(--muted-foreground); display:flex; flex-direction:column; gap:5px;">
+            Due date
+            <input id="edit-task-due" type="date" class="field" />
+          </label>
+        </div>
+        <label style="font-size:12px; color:var(--muted-foreground); display:flex; flex-direction:column; gap:5px;">
+          Link (optional)
+          <input id="edit-task-url" type="url" class="field" placeholder="https://..." />
+        </label>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <button type="button" id="btn-delete-edit-task" class="pin-action-link" style="color:#c93b2b;">Delete Task</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="closeEditTask()" class="btn-ghost">Cancel</button>
+            <button type="submit" class="btn-primary">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Role Detail Sheet -->
   <div class="sheet-backdrop" id="modal-detail">
     <div class="sheet-card" id="detail-content"></div>
   </div>
@@ -924,6 +1217,7 @@
   <script>
     const STORAGE_KEY = 'career_studio_live_v1';
     const THEME_KEY = 'career_studio_theme';
+    const VIEW_KEY = 'career_studio_discover_view';
 
     const PALETTES = {
       terracotta: { bg: '#E7D4C5', ink: '#2B1F19', shape1: '#D5B29A', shape2: '#F4EAE1' },
@@ -994,27 +1288,69 @@
       { id: 't-anne', text: 'Follow up with Anne (Headhunter, Hong Kong)', tag: 'Follow-Up', due: '2026-12-08', done: false },
       { id: 't-dutch', text: 'Follow up with Dutch hospitality contact (intro via Morgan)', tag: 'Follow-Up', due: '2026-12-09', done: false },
       { id: 't-charlene', text: 'Follow up with Charlene at Stellar Works', tag: 'Follow-Up', due: '2026-12-09', done: false },
+      { id: 't-lilly', text: 'Check Eli Lilly Taipei roles (Partnerships R-115959 / Senior Brand Mgr R-116501) + ask Olivier for insight', tag: 'Apply', due: '2026-12-09', done: false, url: 'https://careers.lilly.com/us/en/taiwan' },
+      { id: 't-berry', text: 'Apply to Berry AI (Taipei) — Strategy & Operations Manager', tag: 'Apply', due: '2026-12-09', done: false, url: 'https://jobs.ashbyhq.com/berry-ai/2911ec31-b095-405d-a0b0-0d1d8488d9fa' },
       { id: 't-blood', text: 'Apply to Blood (pslove) in Singapore with Track B CV', tag: 'Apply', due: '2026-12-09', done: false, url: 'https://jobs.lever.co/pslove-pte/613bad22-76ad-449f-b2cf-fa8d70eb2e22' },
       { id: 't-pahoia', text: 'Apply to Pahoia — Chief of Staff with Track A CV', tag: 'Apply', due: '2026-12-09', done: false, url: 'https://www.linkedin.com/jobs/view/4483864105/' },
-      { id: 't-berry', text: 'Apply to Berry AI (Taipei) — Strategy & Operations Manager', tag: 'Apply', due: '2026-12-09', done: false, url: 'https://jobs.ashbyhq.com/berry-ai/2911ec31-b095-405d-a0b0-0d1d8488d9fa' },
-      { id: 't-factory', text: 'Apply to Factory — GTM Strategy & Operations, APAC Lead (Remote APAC)', tag: 'Apply', due: '2026-12-10', done: false, url: 'https://jobs.ashbyhq.com/factory/3d3ce7db-3dde-42f0-b213-52277165ad0c' },
       { id: 't-cv', text: 'Export Track A (CoS/Ops) and Track B (Brand Director) CVs to PDFs', tag: 'Prep', due: '2026-12-09', done: false }
     ];
 
+    const PIPE_VIEW_KEY = 'career_studio_pipeline_view';
+
+    const FAMOUS_QUOTES = [
+      { text: "You can't connect the dots looking forward; you can only connect them looking backwards.", author: "Steve Jobs" },
+      { text: "Less, but better.", author: "Dieter Rams" },
+      { text: "We delight in the beauty of the butterfly, but rarely admit the changes it has gone through to achieve that beauty.", author: "Maya Angelou" },
+      { text: "Nothing in life is to be feared, it is only to be understood. Now is the time to understand more, so that we may fear less.", author: "Marie Curie" },
+      { text: "The impediment to action advances action. What stands in the way becomes the way.", author: "Marcus Aurelius" },
+      { text: "The details are not the details. They make the design.", author: "Charles Eames" },
+      { text: "Be patient toward all that is unsolved in your heart and try to love the questions themselves.", author: "Rainer Maria Rilke" },
+      { text: "Do not wait to strike till the iron is hot; but make it hot by striking.", author: "William Butler Yeats" },
+      { text: "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, 'I will try again tomorrow.'", author: "Mary Anne Radmacher" },
+      { text: "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.", author: "Seneca" },
+      { text: "The most difficult thing is the decision to act; the rest is merely tenacity.", author: "Amelia Earhart" },
+      { text: "Action is the antidote to despair.", author: "Joan Baez" },
+      { text: "What you do makes a difference, and you have to decide what kind of difference you want to make.", author: "Jane Goodall" },
+      { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+      { text: "You gain strength, courage, and confidence by every experience in which you really stop to look fear in the face.", author: "Eleanor Roosevelt" },
+      { text: "Start where you are. Use what you have. Do what you can.", author: "Arthur Ashe" },
+      { text: "Almost everything will work again if you unplug it for a few minutes, including you.", author: "Anne Lamott" },
+      { text: "When we are no longer able to change a situation, we are challenged to change ourselves.", author: "Viktor E. Frankl" },
+      { text: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.", author: "Ralph Waldo Emerson" },
+      { text: "The secret of getting ahead is getting started.", author: "Mark Twain" }
+    ];
+
     let discoverJobs = [];
-    let crawlLabel = 'December 8, 2026';
     let userState = loadUserState();
-    let activeTab = 'discover';
+    let activeTab = 'home';
+    let discoverView = localStorage.getItem(VIEW_KEY) || 'list';
+    let pipelineView = localStorage.getItem(PIPE_VIEW_KEY) || 'list';
     let discoverFilter = 'all';
     let searchTerm = '';
     let pipelineStage = 'all';
 
-    // Theme setup
-    function initTheme() {
+    // Pick a deterministic quote for today (rotates daily), with manual override via Another quote
+    const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    let quoteIndex = dayOfYear % FAMOUS_QUOTES.length;
+
+    function renderQuote() {
+      const q = FAMOUS_QUOTES[quoteIndex % FAMOUS_QUOTES.length];
+      const textEl = document.getElementById('daily-quote-text');
+      const authorEl = document.getElementById('daily-quote-author');
+      if (textEl) textEl.textContent = `“${q.text}”`;
+      if (authorEl) authorEl.textContent = `— ${q.author}`;
+    }
+
+    window.nextQuote = function() {
+      quoteIndex = (quoteIndex + 1) % FAMOUS_QUOTES.length;
+      renderQuote();
+    };
+
+    // Theme
+    (function initTheme() {
       const saved = localStorage.getItem(THEME_KEY);
       if (saved) document.documentElement.setAttribute('data-theme', saved);
-    }
-    initTheme();
+    })();
 
     document.getElementById('btn-theme').addEventListener('click', () => {
       const cur = document.documentElement.getAttribute('data-theme');
@@ -1027,24 +1363,13 @@
     function loadUserState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          return {
-            pipeline: structuredClone(DEFAULT_PIPELINE),
-            tasks: structuredClone(DEFAULT_TASKS),
-            savedUrls: DEFAULT_PIPELINE.map(x => x.url).filter(Boolean)
-          };
-        }
+        if (!raw) return { pipeline: structuredClone(DEFAULT_PIPELINE), tasks: structuredClone(DEFAULT_TASKS) };
         const parsed = JSON.parse(raw);
         parsed.pipeline = parsed.pipeline || [];
         parsed.tasks = parsed.tasks || [];
-        parsed.savedUrls = parsed.savedUrls || [];
         return parsed;
       } catch {
-        return {
-          pipeline: structuredClone(DEFAULT_PIPELINE),
-          tasks: structuredClone(DEFAULT_TASKS),
-          savedUrls: []
-        };
+        return { pipeline: structuredClone(DEFAULT_PIPELINE), tasks: structuredClone(DEFAULT_TASKS) };
       }
     }
 
@@ -1059,10 +1384,9 @@
         if (!res.ok) throw new Error('Feed unavailable');
         const data = await res.json();
         discoverJobs = data.jobs || [];
-        crawlLabel = data.updatedLabel || 'Updated Today';
-        document.getElementById('crawl-meta').textContent = `Daily Auto-Crawl · ${crawlLabel}`;
+        document.getElementById('crawl-meta').textContent = `Asia-First Crawl · ${data.updatedLabel || 'Updated Today'}`;
       } catch {
-        document.getElementById('crawl-meta').textContent = 'Offline Cache · Career Studio';
+        document.getElementById('crawl-meta').textContent = "Felicia's Career Studio · Local Mode";
       }
       renderAll();
     }
@@ -1083,36 +1407,154 @@
       return userState.pipeline.some(p => (job.url && p.url === job.url) || (p.company === job.company && p.role === job.role));
     }
 
+    window.switchTab = function(tab) {
+      activeTab = tab;
+      renderTabs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setDiscoverView = function(mode) {
+      discoverView = mode;
+      localStorage.setItem(VIEW_KEY, mode);
+      renderDiscover();
+    };
+
+    window.setPipelineView = function(mode) {
+      pipelineView = mode;
+      localStorage.setItem(PIPE_VIEW_KEY, mode);
+      renderPipeline();
+    };
+
+    window.movePipeline = function(id, delta) {
+      const idx = userState.pipeline.findIndex(p => p.id === id);
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= userState.pipeline.length) return;
+      const [item] = userState.pipeline.splice(idx, 1);
+      userState.pipeline.splice(target, 0, item);
+      saveUserState();
+      toast(`Priority updated (#${target + 1})`);
+    };
+
     function renderCounts() {
-      const asiaCount = discoverJobs.filter(d => d.region === 'asia').length;
       const interviews = userState.pipeline.filter(p => p.stage === 'Interviewing').length;
       const openTasks = userState.tasks.filter(t => !t.done).length;
-
       document.getElementById('count-discover').textContent = discoverJobs.length;
       document.getElementById('count-pipeline').textContent = userState.pipeline.length;
       document.getElementById('count-tasks').textContent = openTasks;
       document.getElementById('metric-interviews').textContent = interviews;
-      document.getElementById('metric-asia').textContent = asiaCount;
+      document.getElementById('metric-saved').textContent = userState.pipeline.length;
       document.getElementById('metric-open-tasks').textContent = openTasks;
     }
 
     function renderTabs() {
       const headlines = {
-        discover: "Today's Top 5 & Asia Priority",
-        pipeline: 'Active Conversations & Saved Roles',
+        home: 'Today at a Glance',
+        discover: 'Asia Priority & Big-Brand Roles',
+        pipeline: 'Saved Roles & Active Loops',
         tasks: 'Focus List & Follow-Ups'
       };
       document.getElementById('view-headline').textContent = headlines[activeTab];
-
       document.querySelectorAll('.seg-btn, .dock-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === activeTab);
       });
-      ['discover', 'pipeline', 'tasks'].forEach(v => {
+      ['home', 'discover', 'pipeline', 'tasks'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', activeTab !== v);
       });
     }
 
+    function taskRowHTML(t) {
+      return `
+        <div class="task-row ${t.done ? 'done' : ''}">
+          <button class="check-circle ${t.done ? 'done' : ''}" onclick="toggleTask('${esc(t.id)}')" aria-label="Toggle task">
+            ${t.done ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
+          </button>
+          <div class="task-content" onclick="openEditTask('${esc(t.id)}')" title="Click to edit task or due date">
+            <div class="task-text">
+              ${esc(t.text)}
+              ${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:var(--link); font-weight:500; text-decoration:none; margin-left:4px;">Open ↗</a>` : ''}
+            </div>
+            <div class="task-meta">
+              <span class="track-tag">${esc(t.tag)}</span>
+              ${t.due ? `<span>Due ${esc(t.due)}</span>` : '<span>No date</span>'}
+            </div>
+          </div>
+          <button class="pin-action-link" onclick="openEditTask('${esc(t.id)}')" title="Edit">Edit</button>
+        </div>
+      `;
+    }
+
+    function jobListRowHTML(job) {
+      const saved = isJobSaved(job);
+      return `
+        <div class="job-list-row">
+          <div class="job-list-main" onclick="openDetail('${esc(job.id)}')">
+            <div class="job-list-top">
+              ${job.isTop5 ? `<span class="top5-chip">Top 5</span>` : ''}
+              ${job.isNew ? `<span class="new-chip">New</span>` : ''}
+              <span class="job-list-company">${esc(job.company)}</span>
+              <span class="region-tag-inline">${esc(job.regionLabel)}</span>
+              <span class="track-tag">${job.track === 'A' ? 'CV A · CoS/Ops' : 'CV B · Brand'}</span>
+              <span style="font-size:12px; font-weight:600; color:var(--foreground);">${esc(job.comp)}</span>
+            </div>
+            <h4 class="job-list-role">${esc(job.role)}</h4>
+            <p class="job-list-why">${esc(job.why)}</p>
+          </div>
+          <div class="job-list-actions">
+            <a class="btn-ghost" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+            <button class="btn-save ${saved ? 'saved' : ''}" onclick="quickSave('${esc(job.id)}')">
+              ${saved ? 'Saved ✓' : 'Save to Pipeline'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      renderQuote();
+
+      // 1. Top 5 open tasks
+      const openTasks = userState.tasks.filter(t => !t.done).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+      const homeTasksEl = document.getElementById('home-tasks-list');
+      if (!openTasks.length) {
+        homeTasksEl.innerHTML = `<div style="padding:18px 0; font-size:13.5px; color:var(--muted-foreground);">All tasks complete! Add your next follow-up below.</div>`;
+      } else {
+        homeTasksEl.innerHTML = `<div class="task-surface" style="border-radius:16px; box-shadow:none;">${openTasks.slice(0, 5).map(taskRowHTML).join('')}</div>`;
+      }
+
+      // 2. Active pipeline snippet (top 4 in Felicia's priority order)
+      const homePipeEl = document.getElementById('home-pipeline-list');
+      const stages = ['Saved', 'Applied', 'Interviewing', 'Offer', 'Passed'];
+      if (!userState.pipeline.length) {
+        homePipeEl.innerHTML = `<div style="font-size:13px; color:var(--muted-foreground); padding:10px 0;">No roles saved yet. Tap <strong>Save to Pipeline</strong> on a Top 5 role below.</div>`;
+      } else {
+        homePipeEl.innerHTML = userState.pipeline.slice(0, 4).map((p, i) => `
+          <div class="home-pipe-item">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <span class="rank-badge">#${i + 1}</span>
+              <div style="min-width:0;">
+                <div style="font-size:13.5px; font-weight:600; color:var(--foreground);">${esc(p.company)} — <span style="font-weight:400;">${esc(p.role)}</span></div>
+                <div style="font-size:12px; color:var(--muted-foreground);">${esc(p.location || '')} ${p.track ? `· CV ${p.track}` : ''}</div>
+              </div>
+            </div>
+            <select class="stage-select" onchange="updatePipeStage('${esc(p.id)}', this.value)">
+              ${stages.map(s => `<option value="${s}" ${p.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </div>
+        `).join('');
+      }
+
+      // 3. Top 5 Picks in clean scannable List format
+      const top5 = discoverJobs.filter(j => j.isTop5);
+      const topList = top5.length ? top5 : discoverJobs.slice(0, 5);
+      document.getElementById('home-top5-list').innerHTML = topList.length
+        ? topList.map(jobListRowHTML).join('')
+        : `<div style="padding:28px; text-align:center; color:var(--muted-foreground); font-size:13.5px;">Loading today's curated Asia-first roles...</div>`;
+    }
+
     function renderDiscover() {
+      document.getElementById('view-btn-list').classList.toggle('active', discoverView === 'list');
+      document.getElementById('view-btn-cards').classList.toggle('active', discoverView === 'cards');
+
       document.querySelectorAll('#discover-filters .pill').forEach(p => {
         p.classList.toggle('active', p.dataset.filter === discoverFilter);
       });
@@ -1120,7 +1562,9 @@
       const q = searchTerm.toLowerCase().trim();
       const items = discoverJobs.filter(job => {
         if (discoverFilter === 'top5' && !job.isTop5) return false;
-        if (discoverFilter === 'asia' && job.region !== 'asia') return false;
+        if (discoverFilter === 'taiwan' && job.region !== 'taiwan') return false;
+        if (discoverFilter === 'asia_hub' && job.region !== 'asia_hub') return false;
+        if (discoverFilter === 'enterprise' && job.category !== 'enterprise') return false;
         if (discoverFilter === 'global' && job.region !== 'global') return false;
         if (discoverFilter === 'A' && job.track !== 'A') return false;
         if (discoverFilter === 'B' && job.track !== 'B') return false;
@@ -1131,95 +1575,152 @@
         return true;
       });
 
-      const grid = document.getElementById('masonry-grid');
+      const listEl = document.getElementById('discover-list-view');
+      const cardsEl = document.getElementById('discover-cards-view');
+      listEl.classList.toggle('hidden', discoverView !== 'list');
+      cardsEl.classList.toggle('hidden', discoverView !== 'cards');
+
       if (!items.length) {
-        grid.innerHTML = `<div style="padding:44px; text-align:center; color:var(--muted-foreground); font-size:14px;">No roles match that filter yet.</div>`;
+        const empty = `<div style="padding:40px; text-align:center; color:var(--muted-foreground); font-size:14px;">No roles match that filter yet.</div>`;
+        listEl.innerHTML = empty;
+        cardsEl.innerHTML = empty;
         return;
       }
 
-      grid.innerHTML = items.map((job, idx) => {
-        const pal = PALETTES[job.palette] || PALETTES.sand;
-        const saved = isJobSaved(job);
-        return `
-          <article class="pin-card">
-            <div class="pin-cover ${job.height || 'medium'}" style="color:${pal.ink};" onclick="openDetail('${esc(job.id)}')">
-              ${coverSVG(job.palette, idx)}
-              <div class="pin-cover-top">
-                <div class="chip-group">
-                  ${job.isTop5 ? `<span class="top5-chip">Top 5</span>` : ''}
-                  <span class="region-chip">${esc(job.regionLabel)}</span>
+      if (discoverView === 'list') {
+        listEl.innerHTML = items.map(jobListRowHTML).join('');
+      } else {
+        cardsEl.innerHTML = items.map((job, idx) => {
+          const pal = PALETTES[job.palette] || PALETTES.sand;
+          const saved = isJobSaved(job);
+          return `
+            <article class="pin-card">
+              <div class="pin-cover ${job.height || 'medium'}" style="color:${pal.ink};" onclick="openDetail('${esc(job.id)}')">
+                ${coverSVG(job.palette, idx)}
+                <div class="pin-cover-top">
+                  <div class="chip-group">
+                    ${job.isTop5 ? `<span class="top5-chip">Top 5</span>` : ''}
+                    ${job.isNew ? `<span class="new-chip">New</span>` : ''}
+                    <span class="region-chip">${esc(job.regionLabel)}</span>
+                  </div>
                 </div>
-                <button class="pin-save-btn ${saved ? 'saved' : ''}" onclick="event.stopPropagation(); quickSave('${esc(job.id)}')">
-                  ${saved ? 'Saved ✓' : 'Save'}
-                </button>
-              </div>
-              <div class="pin-cover-bottom">
-                <div class="pin-company-kicker">${esc(job.company)}</div>
-                <h3 class="pin-cover-title">${esc(job.role)}</h3>
-              </div>
-            </div>
-            <div class="pin-body">
-              <div class="pin-meta-row">
-                <span class="pin-comp">${esc(job.comp)}</span>
-                <span class="track-tag">${job.track === 'A' ? 'CV A · CoS/Ops' : 'CV B · Brand'}</span>
-              </div>
-              <p class="pin-why">${esc(job.why)}</p>
-              <div class="pin-footer">
-                <a class="pin-link" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">
-                  Open Role
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-                </a>
-                <div style="display:flex; gap:4px;">
-                  <button class="pin-action-link" onclick="openDetail('${esc(job.id)}')">Details</button>
-                  <button class="pin-action-link" onclick="markAppliedFromDiscover('${esc(job.id)}')">Applied</button>
+                <div class="pin-cover-bottom">
+                  <div class="pin-company-kicker">${esc(job.company)}</div>
+                  <h3 class="pin-cover-title">${esc(job.role)}</h3>
                 </div>
               </div>
-            </div>
-          </article>
-        `;
-      }).join('');
+              <div class="pin-body">
+                <div class="pin-meta-row">
+                  <span class="pin-comp">${esc(job.comp)}</span>
+                  <span class="track-tag">${job.track === 'A' ? 'CV A · CoS/Ops' : 'CV B · Brand'}</span>
+                </div>
+                <p class="pin-why">${esc(job.why)}</p>
+                <div class="pin-footer">
+                  <button class="btn-save ${saved ? 'saved' : ''}" onclick="quickSave('${esc(job.id)}')">
+                    ${saved ? 'Saved in Pipeline ✓' : 'Save to Pipeline'}
+                  </button>
+                  <a class="pin-link" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
     }
 
     function renderPipeline() {
+      document.getElementById('pipe-btn-list').classList.toggle('active', pipelineView === 'list');
+      document.getElementById('pipe-btn-cards').classList.toggle('active', pipelineView === 'cards');
+
       document.querySelectorAll('#pipeline-filters .pill').forEach(p => {
         p.classList.toggle('active', p.dataset.stage === pipelineStage);
       });
 
-      const items = userState.pipeline.filter(p => pipelineStage === 'all' || p.stage === pipelineStage);
-      const grid = document.getElementById('pipeline-grid');
+      const items = userState.pipeline
+        .map((job, fullIdx) => ({ job, fullIdx }))
+        .filter(({ job }) => pipelineStage === 'all' || job.stage === pipelineStage);
+
+      const listEl = document.getElementById('pipeline-list-view');
+      const gridEl = document.getElementById('pipeline-grid');
+      listEl.classList.toggle('hidden', pipelineView !== 'list');
+      gridEl.classList.toggle('hidden', pipelineView !== 'cards');
 
       if (!items.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1; padding:48px 20px; text-align:center; color:var(--muted-foreground); font-size:14px; background:var(--card); border-radius:20px; border:1px solid var(--border);">Nothing in <strong>${esc(pipelineStage)}</strong> yet. Save a pin from Discover or tap <strong>+ Pin Role</strong>.</div>`;
+        const empty = `<div style="grid-column:1/-1; padding:44px 20px; text-align:center; color:var(--muted-foreground); font-size:14px;">Nothing in <strong>${esc(pipelineStage)}</strong> yet.</div>`;
+        listEl.innerHTML = empty;
+        gridEl.innerHTML = empty;
         return;
       }
 
       const stages = ['Saved', 'Applied', 'Interviewing', 'Offer', 'Passed'];
-      grid.innerHTML = items.map(job => `
-        <article class="pipe-card">
-          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
-            <div>
-              <div style="font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-foreground);">${esc(job.company)}</div>
-              <h3 style="margin:3px 0 0; font-size:16.5px; font-weight:600; letter-spacing:-0.015em; color:var(--foreground);">${esc(job.role)}</h3>
+      const total = userState.pipeline.length;
+
+      if (pipelineView === 'list') {
+        listEl.innerHTML = items.map(({ job, fullIdx }) => `
+          <div class="job-list-row" style="align-items:flex-start;">
+            <div style="display:flex; align-items:flex-start; gap:12px; flex:1; min-width:0;">
+              <div style="display:flex; flex-direction:column; align-items:center; gap:5px; padding-top:2px;">
+                <span class="rank-badge">#${fullIdx + 1}</span>
+                <div class="prio-controls">
+                  <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', -1)" ${fullIdx === 0 ? 'disabled' : ''} title="Move up priority">↑</button>
+                  <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', 1)" ${fullIdx === total - 1 ? 'disabled' : ''} title="Move down priority">↓</button>
+                </div>
+              </div>
+              <div style="flex:1; min-width:0;">
+                <div class="job-list-top">
+                  <span class="job-list-company">${esc(job.company)}</span>
+                  <span class="track-tag">${job.track === 'A' ? 'CV A · CoS/Ops' : 'CV B · Brand'}</span>
+                  ${job.location ? `<span class="region-tag-inline">${esc(job.location)}</span>` : ''}
+                  ${job.comp ? `<span style="font-size:12px; font-weight:600; color:var(--foreground);">${esc(job.comp)}</span>` : ''}
+                </div>
+                <h4 class="job-list-role">${esc(job.role)}</h4>
+                <textarea class="notes-area" rows="2" style="margin-top:6px; font-size:13px;" onchange="updatePipeNotes('${esc(job.id)}', this.value)" placeholder="Add notes, referral, next follow-up...">${esc(job.notes)}</textarea>
+              </div>
             </div>
-            <button class="pin-action-link" onclick="removePipeline('${esc(job.id)}')" title="Remove">✕</button>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted-foreground);">
-            <span class="track-tag">${job.track === 'A' ? 'CV A · CoS/Ops' : 'CV B · Brand'}</span>
-            ${job.location ? `<span>${esc(job.location)}</span>` : ''}
-            ${job.comp ? `<span>· ${esc(job.comp)}</span>` : ''}
-          </div>
-          <textarea class="notes-area" rows="3" onchange="updatePipeNotes('${esc(job.id)}', this.value)" placeholder="Interview notes, contact names, next steps...">${esc(job.notes)}</textarea>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid color-mix(in srgb, var(--border) 55%, transparent);">
-            <select class="stage-select" onchange="updatePipeStage('${esc(job.id)}', this.value)">
-              ${stages.map(s => `<option value="${s}" ${job.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
-            </select>
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-size:11px; color:var(--muted-foreground);">${esc(job.updated)}</span>
-              ${job.url ? `<a class="pin-link" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ''}
+            <div class="job-list-actions" style="flex-wrap:wrap; padding-top:2px;">
+              <select class="stage-select" onchange="updatePipeStage('${esc(job.id)}', this.value)">
+                ${stages.map(s => `<option value="${s}" ${job.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+              ${job.url ? `<a class="btn-ghost" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ''}
+              <button class="pin-action-link" onclick="removePipeline('${esc(job.id)}')" title="Remove">✕</button>
             </div>
           </div>
-        </article>
-      `).join('');
+        `).join('');
+      } else {
+        gridEl.innerHTML = items.map(({ job, fullIdx }) => `
+          <article class="pipe-card">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:flex-start; gap:10px;">
+                <span class="rank-badge">#${fullIdx + 1}</span>
+                <div>
+                  <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-foreground);">${esc(job.company)}</div>
+                  <h3 style="margin:3px 0 0; font-size:16.5px; font-weight:600; color:var(--foreground);">${esc(job.role)}</h3>
+                </div>
+              </div>
+              <div class="prio-controls">
+                <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', -1)" ${fullIdx === 0 ? 'disabled' : ''} title="Move up priority">↑</button>
+                <button class="prio-btn" onclick="movePipeline('${esc(job.id)}', 1)" ${fullIdx === total - 1 ? 'disabled' : ''} title="Move down priority">↓</button>
+                <button class="pin-action-link" onclick="removePipeline('${esc(job.id)}')" title="Remove">✕</button>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted-foreground);">
+              <span class="track-tag">${job.track === 'A' ? 'CV A · CoS/Ops' : 'CV B · Brand'}</span>
+              ${job.location ? `<span>${esc(job.location)}</span>` : ''}
+              ${job.comp ? `<span>· ${esc(job.comp)}</span>` : ''}
+            </div>
+            <textarea class="notes-area" rows="3" onchange="updatePipeNotes('${esc(job.id)}', this.value)" placeholder="Interview notes, referral, next follow-up...">${esc(job.notes)}</textarea>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px solid color-mix(in srgb, var(--border) 55%, transparent);">
+              <select class="stage-select" onchange="updatePipeStage('${esc(job.id)}', this.value)">
+                ${stages.map(s => `<option value="${s}" ${job.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-size:11px; color:var(--muted-foreground);">${esc(job.updated)}</span>
+                ${job.url ? `<a class="pin-link" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ''}
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
     }
 
     function renderTasks() {
@@ -1227,33 +1728,14 @@
       const open = userState.tasks.filter(t => !t.done).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
       const done = userState.tasks.filter(t => t.done);
 
-      const renderRows = arr => arr.map(t => `
-        <div class="task-row ${t.done ? 'done' : ''}">
-          <button class="check-circle ${t.done ? 'done' : ''}" onclick="toggleTask('${esc(t.id)}')" aria-label="Toggle task">
-            ${t.done ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ''}
-          </button>
-          <div class="task-content">
-            <div class="task-text">
-              ${esc(t.text)}
-              ${t.url ? ` <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--link); font-weight:500; text-decoration:none; margin-left:4px;">Open ↗</a>` : ''}
-            </div>
-            <div class="task-meta">
-              <span class="track-tag">${esc(t.tag)}</span>
-              ${t.due ? `<span>Due ${esc(t.due)}</span>` : ''}
-            </div>
-          </div>
-          <button class="pin-action-link" onclick="deleteTask('${esc(t.id)}')" title="Delete">✕</button>
-        </div>
-      `).join('');
-
       let html = '';
       if (open.length) {
-        html += `<div class="task-group-title">Up Next (${open.length})</div><div class="task-surface">${renderRows(open)}</div>`;
+        html += `<div class="task-group-title">Up Next (${open.length}) — Tap any task to edit</div><div class="task-surface">${open.map(taskRowHTML).join('')}</div>`;
       } else {
         html += `<div class="task-surface" style="padding:28px; text-align:center; font-size:14px; color:var(--muted-foreground);">All caught up for today.</div>`;
       }
       if (done.length) {
-        html += `<div class="task-group-title" style="margin-top:20px;">Completed (${done.length})</div><div class="task-surface">${renderRows(done)}</div>`;
+        html += `<div class="task-group-title" style="margin-top:20px;">Completed (${done.length})</div><div class="task-surface">${done.map(taskRowHTML).join('')}</div>`;
       }
       container.innerHTML = html;
     }
@@ -1261,6 +1743,7 @@
     function renderAll() {
       renderCounts();
       renderTabs();
+      renderHome();
       renderDiscover();
       renderPipeline();
       renderTasks();
@@ -1271,8 +1754,7 @@
       const job = discoverJobs.find(d => d.id === id);
       if (!job) return;
       if (isJobSaved(job)) {
-        activeTab = 'pipeline';
-        renderTabs();
+        switchTab('pipeline');
         return;
       }
       userState.pipeline.unshift({
@@ -1288,7 +1770,7 @@
         updated: new Date().toISOString().slice(0, 10)
       });
       saveUserState();
-      toast(`Saved ${job.company} to Pipeline`);
+      toast(`Saved ${job.company} permanently to Pipeline`);
     };
 
     window.markAppliedFromDiscover = function(id) {
@@ -1339,10 +1821,10 @@
                 ${job.isTop5 ? `<span class="top5-chip">Top 5</span>` : ''}
                 <span class="region-chip">${esc(job.regionLabel)}</span>
               </div>
-              <button onclick="closeDetail()" style="border:0; background:rgba(255,255,255,0.85); color:#1c1917; width:28px; height:28px; border-radius:999px; cursor:pointer; font-weight:600;">✕</button>
+              <button onclick="closeDetail()" style="border:0; background:rgba(255,255,255,0.88); color:#1c1917; width:28px; height:28px; border-radius:999px; cursor:pointer; font-weight:600;">✕</button>
             </div>
-            <div style="margin-top:20px; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; opacity:0.75;">${esc(job.company)}</div>
-            <h3 style="margin:4px 0 0; font-size:22px; font-weight:600; letter-spacing:-0.02em; line-height:1.2;">${esc(job.role)}</h3>
+            <div style="margin-top:20px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; opacity:0.8;">${esc(job.company)}</div>
+            <h3 style="margin:4px 0 0; font-size:21px; font-weight:600; letter-spacing:-0.02em; line-height:1.24;">${esc(job.role)}</h3>
           </div>
         </div>
         <div style="display:flex; flex-direction:column; gap:12px;">
@@ -1353,64 +1835,75 @@
           <div style="font-size:13.5px; color:var(--muted-foreground);"><strong>Location:</strong> ${esc(job.location)}</div>
           <div style="font-size:14px; line-height:1.6; color:var(--foreground); background:var(--background); padding:14px; border-radius:14px; border:1px solid var(--border);">${esc(job.why)}</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-            <a class="btn-primary" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">Apply on Job Board ↗</a>
-            <button class="btn-ghost" onclick="quickSave('${esc(job.id)}'); closeDetail();">${saved ? 'In Pipeline ✓' : 'Save to Pipeline'}</button>
+            <button class="btn-save ${saved ? 'saved' : ''}" onclick="quickSave('${esc(job.id)}'); closeDetail();">${saved ? 'Saved in Pipeline ✓' : 'Save to Pipeline'}</button>
+            <a class="btn-primary" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">Open Job Posting ↗</a>
             <button class="btn-ghost" onclick="markAppliedFromDiscover('${esc(job.id)}'); closeDetail();">Mark Applied</button>
           </div>
         </div>
       `;
       document.getElementById('modal-detail').classList.add('open');
     };
-
     window.closeDetail = () => document.getElementById('modal-detail').classList.remove('open');
+
+    // Edit Task Modal Logic
+    window.openEditTask = function(id) {
+      const t = userState.tasks.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('edit-task-id').value = t.id;
+      document.getElementById('edit-task-text').value = t.text || '';
+      document.getElementById('edit-task-tag').value = t.tag || 'Follow-Up';
+      document.getElementById('edit-task-due').value = t.due || '';
+      document.getElementById('edit-task-url').value = t.url || '';
+      document.getElementById('modal-edit-task').classList.add('open');
+    };
+    window.closeEditTask = () => document.getElementById('modal-edit-task').classList.remove('open');
+
+    document.getElementById('form-edit-task').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('edit-task-id').value;
+      const t = userState.tasks.find(x => x.id === id);
+      if (t) {
+        t.text = document.getElementById('edit-task-text').value.trim();
+        t.tag = document.getElementById('edit-task-tag').value;
+        t.due = document.getElementById('edit-task-due').value;
+        t.url = document.getElementById('edit-task-url').value.trim();
+        saveUserState();
+        toast('Task updated');
+      }
+      closeEditTask();
+    });
+
+    document.getElementById('btn-delete-edit-task').addEventListener('click', () => {
+      const id = document.getElementById('edit-task-id').value;
+      userState.tasks = userState.tasks.filter(x => x.id !== id);
+      closeEditTask();
+      saveUserState();
+      toast('Task deleted');
+    });
 
     window.updatePipeStage = (id, stage) => {
       const j = userState.pipeline.find(p => p.id === id);
       if (j) { j.stage = stage; j.updated = new Date().toISOString().slice(0, 10); saveUserState(); toast(`${j.company} → ${stage}`); }
     };
-
     window.updatePipeNotes = (id, notes) => {
       const j = userState.pipeline.find(p => p.id === id);
       if (j) { j.notes = notes; j.updated = new Date().toISOString().slice(0, 10); saveUserState(); }
     };
-
     window.removePipeline = id => {
       userState.pipeline = userState.pipeline.filter(p => p.id !== id);
       saveUserState();
       toast('Removed from Pipeline');
     };
-
     window.toggleTask = id => {
       const t = userState.tasks.find(x => x.id === id);
       if (t) { t.done = !t.done; saveUserState(); }
     };
 
-    window.deleteTask = id => {
-      userState.tasks = userState.tasks.filter(x => x.id !== id);
-      saveUserState();
-    };
-
     // Event Wiring
-    document.querySelectorAll('.seg-btn, .dock-btn').forEach(b => b.addEventListener('click', () => {
-      activeTab = b.dataset.tab;
-      renderTabs();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }));
-
-    document.querySelectorAll('#discover-filters .pill').forEach(p => p.addEventListener('click', () => {
-      discoverFilter = p.dataset.filter;
-      renderDiscover();
-    }));
-
-    document.getElementById('search-discover').addEventListener('input', e => {
-      searchTerm = e.target.value;
-      renderDiscover();
-    });
-
-    document.querySelectorAll('#pipeline-filters .pill').forEach(p => p.addEventListener('click', () => {
-      pipelineStage = p.dataset.stage;
-      renderPipeline();
-    }));
+    document.querySelectorAll('.seg-btn, .dock-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('#discover-filters .pill').forEach(p => p.addEventListener('click', () => { discoverFilter = p.dataset.filter; renderDiscover(); }));
+    document.getElementById('search-discover').addEventListener('input', e => { searchTerm = e.target.value; renderDiscover(); });
+    document.querySelectorAll('#pipeline-filters .pill').forEach(p => p.addEventListener('click', () => { pipelineStage = p.dataset.stage; renderPipeline(); }));
 
     const modalAdd = document.getElementById('modal-add');
     const closeAdd = () => modalAdd.classList.remove('open');
@@ -1419,6 +1912,7 @@
     document.getElementById('btn-cancel-add').addEventListener('click', closeAdd);
     modalAdd.addEventListener('click', e => { if (e.target === modalAdd) closeAdd(); });
     document.getElementById('modal-detail').addEventListener('click', e => { if (e.target.id === 'modal-detail') closeDetail(); });
+    document.getElementById('modal-edit-task').addEventListener('click', e => { if (e.target.id === 'modal-edit-task') closeEditTask(); });
 
     document.getElementById('form-add-role').addEventListener('submit', e => {
       e.preventDefault();
@@ -1436,7 +1930,7 @@
       });
       e.target.reset();
       closeAdd();
-      activeTab = 'pipeline';
+      switchTab('pipeline');
       saveUserState();
       toast('Role pinned to Pipeline');
     });
@@ -1452,7 +1946,23 @@
       });
       e.target.reset();
       saveUserState();
-      toast('Added to Action List');
+      toast('Task added');
+    });
+
+    document.getElementById('form-quick-task').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('quick-task-input').value.trim();
+      if (!val) return;
+      userState.tasks.unshift({
+        id: 't_' + Date.now(),
+        text: val,
+        tag: 'Follow-Up',
+        due: new Date().toISOString().slice(0, 10),
+        done: false
+      });
+      e.target.reset();
+      saveUserState();
+      toast('Added to Priority Tasks');
     });
 
     function exportJSON() {
@@ -1484,12 +1994,8 @@
     });
 
     document.getElementById('btn-reset').addEventListener('click', () => {
-      if (confirm('Reset Pipeline & Action List back to defaults?')) {
-        userState = {
-          pipeline: structuredClone(DEFAULT_PIPELINE),
-          tasks: structuredClone(DEFAULT_TASKS),
-          savedUrls: []
-        };
+      if (confirm('Reset Pipeline & Tasks back to defaults?')) {
+        userState = { pipeline: structuredClone(DEFAULT_PIPELINE), tasks: structuredClone(DEFAULT_TASKS) };
         saveUserState();
         toast('Reset complete');
       }
