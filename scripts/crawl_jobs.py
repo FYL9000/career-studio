@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-Career Studio Daily Job Crawler (Asia-Priority + Dual Track: CoS/Ops & Brand Director)
-Uses official public ATS JSON APIs (Ashby, Greenhouse, Lever) + Remotive API.
-Zero external dependencies — runs cleanly in GitHub Actions with Python 3.
+Career Studio Daily Job Crawler v2
+Priority order:
+  1. Taipei / Taiwan & Remote workable from Taiwan
+  2. Shanghai, Hong Kong, Singapore (APAC hubs)
+  3. Legitimate Global / US Remote
+
+Key feature: NEVER erases pinned curated roles (Eli Lilly, LEGO, IKEA, Berry AI, etc.)
+and retains recently crawled roles for 7 days so nothing disappears overnight before you review it.
 """
 
 import json
 import os
 import re
+import urllib.parse
 import urllib.request
-import urllib.error
 from datetime import datetime, timezone, timedelta
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
 
-# Curated high-signal Asia, AI, Consumer & Brand companies with public ATS boards
 ASHBY_BOARDS = [
     ("berry-ai", "Berry AI"),
     ("factory", "Factory"),
@@ -38,7 +42,6 @@ ASHBY_BOARDS = [
     ("clay", "Clay"),
     ("replit", "Replit"),
     ("cursor", "Cursor"),
-    ("mercor", "Mercor"),
     ("legora", "Legora"),
 ]
 
@@ -55,6 +58,7 @@ GREENHOUSE_BOARDS = [
     ("grab", "Grab"),
     ("whogivesacrap", "Who Gives A Crap"),
     ("runwayml", "Runway"),
+    ("gitlab", "GitLab"),
 ]
 
 LEVER_BOARDS = [
@@ -72,10 +76,12 @@ TRACK_A_KEYWORDS = [
     "founder's associate",
     "head of operations",
     "operations lead",
+    "operations manager",
     "bizops",
     "general manager",
-    "gtm strategy & operations",
-    "gtm strategy and operations",
+    "gtm strategy",
+    "strategic partnerships",
+    "program manager",
     "apac lead",
 ]
 
@@ -84,12 +90,14 @@ TRACK_B_KEYWORDS = [
     "brand director",
     "director of brand",
     "vp of brand",
+    "brand manager",
     "brand strategy",
     "brand marketing",
     "brand partnerships",
     "creative director",
     "head of marketing",
     "marketing manager",
+    "account director",
 ]
 
 EXCLUDE_TITLE_KEYWORDS = [
@@ -101,30 +109,15 @@ EXCLUDE_TITLE_KEYWORDS = [
     "payroll",
     "software engineer",
     "security engineer",
+    "data engineer",
     "recruiter",
     "counsel",
     "attorney",
     "coordinator",
+    "warehouse",
 ]
 
-ASIA_TERMS = [
-    "taipei", "taiwan", "singapore", "tokyo", "japan", "hong kong",
-    "seoul", "korea", "shanghai", "apac", "asia", "sea", "southeast asia",
-    "bangkok", "kuala lumpur", "manila", "jakarta", "sydney", "australia",
-]
-
-GLOBAL_REMOTE_TERMS = [
-    "remote, global", "global remote", "remote - global", "anywhere",
-    "full remote", "fully remote", "remote (apac)", "remote, apac",
-    "remote - apac", "outside the us", "cross time zone",
-]
-
-US_REMOTE_TERMS = [
-    "remote (us)", "remote - us", "remote, us", "us remote", "united states",
-    "san francisco", "new york", "los angeles", "austin", "remote",
-]
-
-PALETTES = ["terracotta", "slate", "clay", "sage", "sand", "stone"]
+PALETTES = ["terracotta", "sage", "slate", "sand", "clay", "stone"]
 HEIGHTS = ["tall", "medium", "compact"]
 
 
@@ -132,7 +125,7 @@ def fetch_json(url, timeout=12):
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "CareerStudioBot/1.0 (+https://github.com/FYL9000/career-studio)",
+            "User-Agent": "CareerStudioBot/2.0 (+https://github.com/FYL9000/career-studio)",
             "Accept": "application/json",
         },
     )
@@ -144,8 +137,7 @@ def strip_html(text):
     if not text:
         return ""
     clean = re.sub(r"<[^>]+>", " ", text)
-    clean = re.sub(r"\s+", " ", clean).strip()
-    return clean
+    return re.sub(r"\s+", " ", clean).strip()
 
 
 def classify_track(title_lower):
@@ -172,34 +164,38 @@ def score_and_format(company, title, location, url, desc_text, comp_text=""):
     region = "global"
     region_label = location.split(";")[0].split(",")[0].strip() if location else "Global"
 
-    # Region priority: Asia first!
+    # Priority 1: Taipei / Taiwan & Remote APAC workable from Taipei
     if "taipei" in loc_low or "taiwan" in loc_low or "taiwan" in t_low:
-        score += 45
-        region = "asia"
+        score += 48
+        region = "taiwan"
         region_label = "Taipei, Taiwan"
-    elif any(k in loc_low or k in t_low for k in ["singapore", "tokyo", "japan", "hong kong", "seoul", "apac", "asia", "sea"]):
-        score += 38
-        region = "asia"
-        if "singapore" in loc_low or " sg" in t_low:
+    elif any(k in loc_low or k in desc_low for k in ["remote, apac", "remote - apac", "remote (apac)", "outside the us", "cross time zone", "remote, global", "global remote", "anywhere"]):
+        score += 42
+        region = "taiwan"
+        region_label = "Remote · APAC (TW OK)" if "apac" in loc_low else "Remote · TW Friendly"
+    # Priority 2: Shanghai, Hong Kong, Singapore
+    elif any(k in loc_low or k in t_low for k in ["shanghai", "hong kong", "singapore", " sg", "china", "tokyo", "japan", "apac", "asia"]):
+        score += 36
+        region = "asia_hub"
+        if "shanghai" in loc_low:
+            region_label = "Shanghai, China"
+        elif "hong kong" in loc_low:
+            region_label = "Hong Kong"
+        elif "singapore" in loc_low or " sg" in t_low:
             region_label = "Singapore"
         elif "tokyo" in loc_low or "japan" in loc_low:
             region_label = "Tokyo, Japan"
-        elif "hong kong" in loc_low:
-            region_label = "Hong Kong"
-        elif "seoul" in loc_low:
-            region_label = "Seoul"
         else:
-            region_label = "Remote · APAC" if "remote" in loc_low else "APAC"
-    elif any(k in loc_low or k in desc_low for k in GLOBAL_REMOTE_TERMS):
-        score += 30
-        region = "asia"  # Workable from Taipei!
-        region_label = "Remote · Asia Friendly"
-    elif any(k in loc_low for k in ["remote", "san francisco", "new york", "los angeles", "austin", "london", "paris", "amsterdam", "berlin"]):
-        score += 18 if "remote" in loc_low else 12
+            region_label = "APAC"
+    # Priority 3: Legitimate US Remote & major global hubs
+    elif "remote" in loc_low:
+        score += 22
         region = "global"
-        if "remote" in loc_low:
-            region_label = "Remote · US" if "us" in loc_low else "Remote · Global"
-        elif "new york" in loc_low:
+        region_label = "Remote · US" if "us" in loc_low else "Remote · Global"
+    elif any(k in loc_low for k in ["san francisco", "new york", "los angeles", "london", "paris", "amsterdam"]):
+        score += 14
+        region = "global"
+        if "new york" in loc_low:
             region_label = "New York City"
         elif "san francisco" in loc_low:
             region_label = "San Francisco"
@@ -208,39 +204,34 @@ def score_and_format(company, title, location, url, desc_text, comp_text=""):
         elif "paris" in loc_low:
             region_label = "Paris"
     else:
-        # Skip obscure on-site US-only non-hub or irrelevant geos unless title is Chief of Staff / Head of Brand
         if "chief of staff" not in t_low and "head of brand" not in t_low:
             return None
 
-    # Exact title boost
-    if "chief of staff" in t_low or "head of brand" in t_low or "brand director" in t_low:
-        score += 16
-    if "founding" in t_low or "apac" in t_low:
-        score += 10
-
-    # Keyword fit boost for Felicia's strengths
-    bonus_hits = []
-    if any(k in combined for k in ["ai ", "llm", "agent", "artificial intelligence"]):
+    # Exact role bullseye boost
+    if any(k in t_low for k in ["chief of staff", "head of brand", "brand director", "director of brand"]):
+        score += 15
+    if any(k in t_low for k in ["founding", "apac", "regional"]):
         score += 8
-        bonus_hits.append("AI-native")
+
+    tags = []
+    if any(k in combined for k in ["ai ", "llm", "agent", "artificial intelligence"]):
+        score += 7
+        tags.append("AI-native")
     if any(k in combined for k in ["mandarin", "chinese", "bilingual", "taiwan"]):
         score += 12
-        bonus_hits.append("EN/ZH bilingual edge")
-    if any(k in combined for k in ["0 to 1", "0-to-1", "from scratch", "first hire", "founder"]):
+        tags.append("EN/ZH edge")
+    if any(k in combined for k in ["0 to 1", "0-to-1", "from scratch", "first hire"]):
         score += 6
-        bonus_hits.append("0-to-1 builder fit")
-    if any(k in combined for k in ["wellness", "consumer", "luxury", "hospitality", "packaging", "hardware"]):
-        score += 6
-        bonus_hits.append("domain overlap")
+        tags.append("0-to-1 fit")
 
-    # Clean concise "why" summary
-    snippet = strip_html(desc_text)[:220].strip()
-    if len(snippet) > 190:
-        snippet = snippet[:187].rsplit(" ", 1)[0] + "..."
-    prefix = f"{' · '.join(bonus_hits)}. " if bonus_hits else ""
-    why = f"{prefix}{snippet}" if snippet else f"Strong {'Track A (Chief of Staff / Ops)' if track == 'A' else 'Track B (Brand Director / GTM)'} match at {company}."
+    snippet = strip_html(desc_text)[:210].strip()
+    if len(snippet) > 185:
+        snippet = snippet[:182].rsplit(" ", 1)[0] + "..."
+    prefix = f"{' · '.join(tags)}. " if tags else ""
+    why = f"{prefix}{snippet}" if snippet else f"Strong {'CoS/Ops (CV A)' if track == 'A' else 'Brand (CV B)'} match at {company}."
 
-    slug_id = re.sub(r"[^a-z0-9]+", "-", f"{company}-{title}".lower()).strip("-")[:48]
+    slug_id = re.sub(r"[^a-z0-9]+", "-", f"{company}-{title}".lower()).strip("-")[:52]
+    today_str = datetime.now(TAIPEI_TZ).strftime("%Y-%m-%d")
     return {
         "id": slug_id,
         "company": company,
@@ -248,11 +239,15 @@ def score_and_format(company, title, location, url, desc_text, comp_text=""):
         "region": region,
         "regionLabel": region_label[:26],
         "location": (location or region_label)[:90],
-        "comp": comp_text or ("AI / Tech · Competitive" if "AI-native" in bonus_hits else "Competitive + Equity"),
+        "comp": comp_text or "Competitive + Equity",
         "track": track,
+        "category": "startup",
         "score": score,
         "url": url,
         "why": why,
+        "pinned": False,
+        "firstSeen": today_str,
+        "lastSeen": today_str,
     }
 
 
@@ -266,10 +261,7 @@ def crawl_ashby():
                 loc = job.get("location", "")
                 if job.get("isRemote"):
                     loc = f"Remote · {loc}" if loc and "remote" not in loc.lower() else (loc or "Remote")
-                comp = ""
-                comp_obj = job.get("compensation") or {}
-                if comp_obj.get("compensationTierSummary"):
-                    comp = comp_obj["compensationTierSummary"]
+                comp = (job.get("compensation") or {}).get("compensationTierSummary") or ""
                 url = job.get("jobUrl") or job.get("applyUrl") or f"https://jobs.ashbyhq.com/{slug}"
                 desc = job.get("descriptionPlain") or job.get("descriptionHtml") or ""
                 item = score_and_format(name, title, loc, url, desc, comp)
@@ -305,8 +297,7 @@ def crawl_lever():
             jobs = fetch_json(f"https://api.lever.co/v0/postings/{slug}?mode=json")
             for job in jobs:
                 title = job.get("text", "")
-                cats = job.get("categories") or {}
-                loc = cats.get("location", "")
+                loc = (job.get("categories") or {}).get("location", "")
                 url = job.get("hostedUrl") or f"https://jobs.lever.co/{slug}"
                 desc = job.get("descriptionPlain") or job.get("description") or ""
                 item = score_and_format(name, title, loc, url, desc)
@@ -321,10 +312,10 @@ def crawl_remotive():
     found = []
     try:
         for q in ["chief of staff", "head of brand", "brand director"]:
-            data = fetch_json(f"https://remotive.com/api/remote-jobs?search={urllib.parse.quote(q)}&limit=15")
+            data = fetch_json(f"https://remotive.com/api/remote-jobs?search={urllib.parse.quote(q)}&limit=12")
             for job in data.get("jobs", []):
                 title = job.get("title", "")
-                company = job.get("company_name", "Remote Startup")
+                company = job.get("company_name", "Remote Company")
                 loc = f"Remote · {job.get('candidate_required_location', 'Global')}"
                 url = job.get("url", "")
                 comp = job.get("salary") or ""
@@ -338,9 +329,10 @@ def crawl_remotive():
 
 
 def main():
-    import urllib.parse  # noqa: ensure available
-
     out_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "daily_jobs.json")
+    now = datetime.now(TAIPEI_TZ)
+    today_str = now.strftime("%Y-%m-%d")
+    cutoff_date = (now - timedelta(days=7)).strftime("%Y-%m-%d")
 
     existing = []
     if os.path.exists(out_path):
@@ -355,52 +347,66 @@ def main():
     crawled.extend(crawl_greenhouse())
     crawled.extend(crawl_lever())
     crawled.extend(crawl_remotive())
+    print(f"Crawled {len(crawled)} matching live roles.")
 
-    print(f"Crawled {len(crawled)} matching roles across public ATS boards.")
+    # Merge strategy:
+    # 1. Always preserve pinned curated enterprise/pharma/Asia roles (pinned: true)
+    # 2. Keep non-pinned roles seen within the last 7 days so nothing vanishes overnight
+    merged_by_url = {}
+    for old in existing:
+        url = old.get("url")
+        if not url:
+            continue
+        if old.get("pinned") or (old.get("lastSeen", today_str) >= cutoff_date):
+            merged_by_url[url] = old
 
-    # Deduplicate by URL and keep highest-scoring Asia-first set (max 2 per company for diversity)
-    if crawled:
-        by_url = {}
-        for j in crawled:
-            if j["url"] not in by_url or j["score"] > by_url[j["url"]]["score"]:
-                by_url[j["url"]] = j
+    for fresh in crawled:
+        url = fresh["url"]
+        if url in merged_by_url:
+            prev = merged_by_url[url]
+            if prev.get("pinned"):
+                prev["lastSeen"] = today_str
+            else:
+                fresh["firstSeen"] = prev.get("firstSeen", today_str)
+                merged_by_url[url] = fresh
+        else:
+            merged_by_url[url] = fresh
 
-        ranked = sorted(by_url.values(), key=lambda x: (-x["score"], x["company"]))
-        diverse = []
-        company_counts = {}
-        for j in ranked:
-            c = j["company"].lower()
-            if company_counts.get(c, 0) >= 2:
-                continue
-            company_counts[c] = company_counts.get(c, 0) + 1
-            diverse.append(j)
-            if len(diverse) >= 18:
-                break
+    ranked = sorted(
+        merged_by_url.values(),
+        key=lambda x: (0 if x.get("region") == "taiwan" else (1 if x.get("region") == "asia_hub" else 2), -x.get("score", 50), x.get("company", "")),
+    )
 
-        # Assign Pinterest palettes, heights & Top 5 badge (Asia-priority leads!)
-        for idx, j in enumerate(diverse):
-            j["palette"] = PALETTES[idx % len(PALETTES)]
-            j["height"] = HEIGHTS[idx % len(HEIGHTS)]
-            j["isTop5"] = idx < 5
-        final_jobs = diverse
-    else:
-        print("No live roles fetched; retaining existing curated feed.")
-        final_jobs = existing
+    # Cap at 24 roles max, max 2 per company (except pinned)
+    final_jobs = []
+    counts = {}
+    for j in ranked:
+        c = j["company"].lower()
+        if not j.get("pinned") and counts.get(c, 0) >= 2:
+            continue
+        counts[c] = counts.get(c, 0) + 1
+        final_jobs.append(j)
+        if len(final_jobs) >= 24:
+            break
 
-    now = datetime.now(TAIPEI_TZ)
+    for idx, j in enumerate(final_jobs):
+        j["palette"] = j.get("palette") or PALETTES[idx % len(PALETTES)]
+        j["height"] = j.get("height") or HEIGHTS[idx % len(HEIGHTS)]
+        j["isTop5"] = idx < 5
+        j["isNew"] = j.get("firstSeen") == today_str and not j.get("pinned")
+
     payload = {
         "updatedAt": now.isoformat(timespec="seconds"),
         "updatedLabel": now.strftime("%B %-d, %Y · %H:%M TPE"),
-        "source": "Automated Daily Crawl (Ashby · Greenhouse · Lever · Remotive)",
+        "source": "Automated Asia-First Crawl + Curated Pharma & Global Brands",
         "jobs": final_jobs,
     }
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"Wrote {len(final_jobs)} roles to {out_path}")
+    print(f"Saved {len(final_jobs)} roles to {out_path}")
 
 
 if __name__ == "__main__":
-    import urllib.parse
     main()
