@@ -81,6 +81,7 @@ TRACK_A_KEYWORDS = [
     "general manager",
     "gtm strategy",
     "strategic partnerships",
+    "new ventures",
     "program manager",
     "apac lead",
 ]
@@ -96,6 +97,9 @@ TRACK_B_KEYWORDS = [
     "brand partnerships",
     "creative director",
     "head of marketing",
+    "marketing director",
+    "director of marketing",
+    "vp of marketing",
     "marketing manager",
     "account director",
 ]
@@ -164,15 +168,71 @@ def score_and_format(company, title, location, url, desc_text, comp_text=""):
     region = "global"
     region_label = location.split(";")[0].split(",")[0].strip() if location else "Global"
 
+    us_or_non_apac_restricted = any(
+        k in loc_low
+        for k in [
+            "us only",
+            "u.s. only",
+            "united states",
+            "remote - us",
+            "remote, us",
+            "remote (us)",
+            "remote · us",
+            "remote · usa",
+            "usa only",
+            "north america",
+            "emea",
+            "europe",
+            "uk only",
+            "united kingdom",
+            "canada",
+            "latam",
+            "americas",
+        ]
+    )
+    tw_remote_loc_signals = [
+        "remote, apac",
+        "remote - apac",
+        "remote (apac)",
+        "remote · apac",
+        "remote, asia",
+        "remote - asia",
+        "remote (asia)",
+        "remote · asia",
+        "remote, global",
+        "remote - global",
+        "remote (global)",
+        "remote · global",
+        "global remote",
+        "worldwide",
+        "anywhere",
+    ]
+    tw_remote_desc_signals = [
+        "remote, apac",
+        "remote - apac",
+        "remote (apac)",
+        "outside the us",
+        "outside of the us",
+        "cross time zone",
+        "cross-time-zone",
+        "remote, global",
+        "global remote",
+        "anywhere in the world",
+        "work from anywhere globally",
+    ]
+
     # Priority 1: Taipei / Taiwan & Remote APAC workable from Taipei
     if "taipei" in loc_low or "taiwan" in loc_low or "taiwan" in t_low:
         score += 48
         region = "taiwan"
         region_label = "Taipei, Taiwan"
-    elif any(k in loc_low or k in desc_low for k in ["remote, apac", "remote - apac", "remote (apac)", "outside the us", "cross time zone", "remote, global", "global remote", "anywhere"]):
+    elif not us_or_non_apac_restricted and (
+        any(k in loc_low for k in tw_remote_loc_signals)
+        or ("remote" in loc_low and any(k in desc_low for k in tw_remote_desc_signals))
+    ):
         score += 42
         region = "taiwan"
-        region_label = "Remote · APAC (TW OK)" if "apac" in loc_low else "Remote · TW Friendly"
+        region_label = "Remote · APAC (TW OK)" if "apac" in loc_low or "asia" in loc_low else "Remote · TW Friendly"
     # Priority 2: Shanghai, Hong Kong, Singapore
     elif any(k in loc_low or k in t_low for k in ["shanghai", "hong kong", "singapore", " sg", "china", "tokyo", "japan", "apac", "asia"]):
         score += 36
@@ -191,7 +251,7 @@ def score_and_format(company, title, location, url, desc_text, comp_text=""):
     elif "remote" in loc_low:
         score += 22
         region = "global"
-        region_label = "Remote · US" if "us" in loc_low else "Remote · Global"
+        region_label = "Remote · US" if re.search(r"\b(us|usa|u\.s\.|united states)\b", loc_low) else "Remote · Global"
     elif any(k in loc_low for k in ["san francisco", "new york", "los angeles", "london", "paris", "amsterdam"]):
         score += 14
         region = "global"
@@ -357,8 +417,13 @@ def main():
         url = old.get("url")
         if not url:
             continue
-        if old.get("pinned") or (old.get("lastSeen", today_str) >= cutoff_date):
+        if old.get("pinned"):
             merged_by_url[url] = old
+        else:
+            old.setdefault("firstSeen", today_str)
+            old.setdefault("lastSeen", today_str)
+            if old["lastSeen"] >= cutoff_date:
+                merged_by_url[url] = old
 
     for fresh in crawled:
         url = fresh["url"]
@@ -372,24 +437,44 @@ def main():
         else:
             merged_by_url[url] = fresh
 
-    ranked = sorted(
-        merged_by_url.values(),
-        key=lambda x: (0 if x.get("region") == "taiwan" else (1 if x.get("region") == "asia_hub" else 2), -x.get("score", 50), x.get("company", "")),
-    )
+    def sort_key(x):
+        region_rank = 0 if x.get("region") == "taiwan" else (1 if x.get("region") == "asia_hub" else 2)
+        return (region_rank, -x.get("score", 50), x.get("company", ""))
 
-    # Cap at 24 roles max, max 2 per company (except pinned)
-    final_jobs = []
+    ranked = sorted(merged_by_url.values(), key=sort_key)
+
+    # Always keep every pinned role, then fill up to 24 total (max 2 per company for non-pinned)
+    pinned_jobs = [j for j in ranked if j.get("pinned")]
+    target_cap = max(24, len(pinned_jobs))
+    final_jobs = list(pinned_jobs)
     counts = {}
-    for j in ranked:
+    for j in pinned_jobs:
         c = j["company"].lower()
-        if not j.get("pinned") and counts.get(c, 0) >= 2:
+        counts[c] = counts.get(c, 0) + 1
+
+    for j in ranked:
+        if j.get("pinned"):
+            continue
+        if len(final_jobs) >= target_cap:
+            break
+        c = j["company"].lower()
+        if counts.get(c, 0) >= 2:
             continue
         counts[c] = counts.get(c, 0) + 1
         final_jobs.append(j)
-        if len(final_jobs) >= 24:
-            break
 
+    final_jobs.sort(key=sort_key)
+
+    seen_ids = set()
     for idx, j in enumerate(final_jobs):
+        base_id = j.get("id") or f"job-{idx + 1}"
+        unique_id = base_id
+        suffix = 2
+        while unique_id in seen_ids:
+            unique_id = f"{base_id}-{suffix}"
+            suffix += 1
+        j["id"] = unique_id
+        seen_ids.add(unique_id)
         j["palette"] = j.get("palette") or PALETTES[idx % len(PALETTES)]
         j["height"] = j.get("height") or HEIGHTS[idx % len(HEIGHTS)]
         j["isTop5"] = idx < 5

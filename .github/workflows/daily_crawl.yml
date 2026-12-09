@@ -2,8 +2,8 @@ name: Daily Asia-First Job Crawl
 
 on:
   schedule:
-    # Runs every day at 00:00 UTC (08:00 AM Taipei time)
-    - cron: '0 0 * * *'
+    # Runs every day at 23:53 UTC (07:53 AM Taipei time) — off :00 peak for reliability
+    - cron: '53 23 * * *'
   workflow_dispatch:
 
 permissions:
